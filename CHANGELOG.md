@@ -2,6 +2,13 @@
 
 Todas las versiones relevantes de la app. La versión activa se declara en `sw.js` (`VERSION`) y en `<meta name="app-version">` de `index.html`.
 
+## v5.0.6 — 2026-12-19
+
+- **Ficha del distribuidor**: Fibra Smart y TV se muestran **siempre**, aunque el dealer no tenga acceso a Fibra ni ventas de TV (puede haber vendido en el pasado y el dato interesa). Se elimina la vista compacta "Sin acceso comercial a Fibra".
+- **Comparativa de ventas**: se oculta temporalmente (`#dTacticalAlert`) y deja de renderizarse. También se retira la nota de comparativas del resumen de WhatsApp.
+- La ayuda desplegable de la ficha explica solo el significado de ACT, PROY, M-1, M-2, M-3, LY y s/d.
+- Versión `v5.0.6` en `sw.js`, `index.html`, `assets/app.css` y `LEEME.txt`.
+
 ## v5.0.5 — 2026-12-19
 
 - **Corregido el contador de 180**: al abrir la app se descarta automáticamente la cartera guardada por versiones anteriores (no tenía el filtro de activos aplicado y no es posible reconstruirlo sin el Excel). La app pide cargar de nuevo el Excel; a partir de ahí solo se guardan y cuentan los activos (118 con el CDM de diciembre).

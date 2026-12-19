@@ -2,7 +2,7 @@
 <html lang="es" class="h-full">
 <head>
   <meta charset="UTF-8">
-  <meta name="app-version" content="v5.0.5">
+  <meta name="app-version" content="v5.0.6">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>GPV | Consulta Pre-Visita</title>
   
@@ -48,8 +48,8 @@
       #settingsPanel { border-radius: 1rem; }
     }
   </style>
-  <link rel="stylesheet" href="./assets/utilities.css?v=v5.0.5">
-  <link rel="stylesheet" href="./assets/app.css?v=v5.0.5">
+  <link rel="stylesheet" href="./assets/utilities.css?v=v5.0.6">
+  <link rel="stylesheet" href="./assets/app.css?v=v5.0.6">
 </head>
 
 <body class="bg-slate-100 text-slate-800 antialiased font-sans min-h-full flex flex-col selection:bg-brand-yellow selection:text-brand-navy">
@@ -382,7 +382,7 @@
         </h3>
         <span class="text-[10px] text-slate-400 font-semibold">ACT → PROY → M-1 → M-2 → M-3 → LY</span>
       </div>
-      <details class="trend-help"><summary>Cómo interpretar las previsiones</summary><p>El resumen compara PROY con la media de M-1, M-2 y M-3 y, por separado, con LY. Las diferencias pequeñas se consideran similares; distinguimos variaciones ligeras y claras teniendo en cuenta también las unidades. Si falta algún mes, no calculamos una media incompleta.</p><p>ACT: ventas acumuladas del mes. PROY: estimación del Excel, no un cierre real. M-1, M-2 y M-3: meses anteriores. LY: mismo mes del año anterior. s/d: dato no disponible.</p></details>
+      <details class="trend-help"><summary>Cómo interpretar las cifras</summary><p>ACT: ventas acumuladas del mes. PROY: estimación del Excel, no un cierre real. M-1, M-2 y M-3: meses anteriores. LY: mismo mes del año anterior. s/d: dato no disponible.</p></details>
 
       <!-- 1. FIBRA SMART (Se compacta automáticamente si no tiene acceso ni ventas) -->
       <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-3">
@@ -393,12 +393,7 @@
           </div>
         </div>
 
-        <!-- Vista compacta si NO tiene acceso a Fibra -->
-        <div id="fibraCompactBar" class="hidden text-[11px] text-slate-500 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-100 font-medium">
-          Sin acceso comercial a Fibra actualmente en este punto.
-        </div>
-
-        <!-- Tabla 6 columnas si tiene acceso o histórico -->
+        <!-- Tabla 6 columnas: siempre visible, aunque no haya acceso actual a Fibra -->
         <div id="fibraGrid" class="grid grid-cols-6 gap-1 text-center bg-slate-50 p-2 rounded-lg border border-slate-100">
           <div class="actual-cell">
             <span class="block text-[9px] text-sky-900 font-black uppercase">ACT</span>
@@ -541,7 +536,8 @@
 
     <!-- Resumen siempre después de las ventas, seguido del botón de WhatsApp. -->
     <div id="dealerSummary">
-    <div id="dTacticalAlert" class="p-4 rounded-2xl border bg-slate-50 border-slate-300 text-slate-800">
+    <!-- Comparativa de ventas oculta temporalmente (no se utiliza). -->
+    <div id="dTacticalAlert" class="hidden p-4 rounded-2xl border bg-slate-50 border-slate-300 text-slate-800">
       <div class="font-black text-xs tracking-tight flex items-center gap-1.5 mb-2">
         <span id="dTacticalTitle">Comparativa de ventas</span>
       </div>
@@ -651,7 +647,7 @@
       </div>
 
       <div class="px-4 py-2 border-t border-slate-200 text-[10px] text-slate-400 flex items-center justify-between">
-        <span>GPV · v5.0.5</span>
+        <span>GPV · v5.0.6</span>
         <span>Sin datos precargados</span>
       </div>
     </div>
@@ -799,7 +795,7 @@
           let meta = {};
           try { meta = JSON.parse(localStorage.getItem(STORAGE_KEY_META) || '{}') || {}; } catch(e) {}
 
-          // Las carteras guardadas antes de la v5.0.5 no estaban filtradas por
+          // Las carteras guardadas antes de la v5.0.6 no estaban filtradas por
           // "Status Dealer" (incluían inactivos). Sin el Excel no se puede saber
           // cuáles eran inactivos: se descartan y se pide cargar el Excel de nuevo.
           if (meta.filterSchema !== 1) {
@@ -1604,8 +1600,7 @@
         }
       }
 
-      // Render Tactical Focus Box
-      renderTacticalFocus(d);
+      // Comparativa de ventas oculta temporalmente: no se renderiza.
 
       // 1. Prepago Metrics
       setTxt('pre_m3', d.p.m3);
@@ -1615,24 +1610,15 @@
       setTxt('pre_proy', d.p.proy);
       setTxt('pre_ly', d.p.ly);
 
-      // 2. Fibra Metrics (Simplificar si no tiene acceso ni histórico)
-      const hasAnyFibraHistory = (d.fib.m3 + d.fib.m2 + d.fib.m1 + d.fib.act + d.fib.ly) > 0 || d.fib.proy > 0;
+      // 2. Fibra: siempre visible, aunque no tenga acceso actual (puede haber vendido en el pasado).
       const fibGrid = document.getElementById('fibraGrid');
-      const fibCompact = document.getElementById('fibraCompactBar');
-
-      if (!d.f_acc && !hasAnyFibraHistory) {
-        if (fibGrid) fibGrid.classList.add('hidden');
-        if (fibCompact) fibCompact.classList.remove('hidden');
-      } else {
-        if (fibGrid) fibGrid.classList.remove('hidden');
-        if (fibCompact) fibCompact.classList.add('hidden');
-        setTxt('fib_m3', d.fib.m3);
-        setTxt('fib_m2', d.fib.m2);
-        setTxt('fib_m1', d.fib.m1);
-        setTxt('fib_act', d.fib.act);
-        setTxt('fib_proy', d.fib.proy);
-        setTxt('fib_ly', d.fib.ly);
-      }
+      if (fibGrid) fibGrid.classList.remove('hidden');
+      setTxt('fib_m3', d.fib.m3);
+      setTxt('fib_m2', d.fib.m2);
+      setTxt('fib_m1', d.fib.m1);
+      setTxt('fib_act', d.fib.act);
+      setTxt('fib_proy', d.fib.proy);
+      setTxt('fib_ly', d.fib.ly);
 
       // 3. Móvil Metrics
       setTxt('mov_m3', d.mov.m3);
@@ -1642,22 +1628,15 @@
       setTxt('mov_proy', d.mov.proy);
       setTxt('mov_ly', d.mov.ly);
 
-      // 4. TV (Ocultar cuando no aplica para evitar ruido visual)
-      const hasAnyTv = [d.tv.m3, d.tv.m2, d.tv.m1, d.tv.act, d.tv.proy].some(value => value > 0);
+      // 4. TV: siempre visible, aunque no tenga acceso a Fibra o no haya ventas.
       const tvCard = document.getElementById('cardTv');
-      if (tvCard) {
-        if (!d.f_acc && !hasAnyTv) {
-          tvCard.classList.add('hidden');
-        } else {
-          tvCard.classList.remove('hidden');
-          setTxt('tv_m3', d.tv.m3);
-          setTxt('tv_m2', d.tv.m2);
-          setTxt('tv_m1', d.tv.m1);
-          setTxt('tv_act', d.tv.act);
-          setTxt('tv_proy', d.tv.proy);
-          setTxt('tv_ly', d.tv.ly);
-        }
-      }
+      if (tvCard) tvCard.classList.remove('hidden');
+      setTxt('tv_m3', d.tv.m3);
+      setTxt('tv_m2', d.tv.m2);
+      setTxt('tv_m1', d.tv.m1);
+      setTxt('tv_act', d.tv.act);
+      setTxt('tv_proy', d.tv.proy);
+      setTxt('tv_ly', d.tv.ly);
 
 
       // Toggle views
@@ -1991,9 +1970,7 @@ ${aliasLine}📌 ${d.cp} · ${d.z} (${d.m})
 • Fibra Smart: Act *${formatMetric(d.fib.act)}* (Proy: ${formatMetric(d.fib.proy)} | M-1: ${formatMetric(d.fib.m1)} | M-2: ${formatMetric(d.fib.m2)} | M-3: ${formatMetric(d.fib.m3)} | LY: ${formatMetric(d.fib.ly)})
 • TV: Act *${formatMetric(d.tv.act)}* (Proy: ${formatMetric(d.tv.proy)} | M-1: ${formatMetric(d.tv.m1)} | M-2: ${formatMetric(d.tv.m2)} | M-3: ${formatMetric(d.tv.m3)} | LY: ${formatMetric(d.tv.ly)})
 • Móvil pospago: Act *${formatMetric(d.mov.act)}* (Proy: ${formatMetric(d.mov.proy)} | M-1: ${formatMetric(d.mov.m1)} | M-2: ${formatMetric(d.mov.m2)} | M-3: ${formatMetric(d.mov.m3)} | LY: ${formatMetric(d.mov.ly)})
-• Prepago: Act *${formatMetric(d.p.act)}* (Proy: ${formatMetric(d.p.proy)} | M-1: ${formatMetric(d.p.m1)} | M-2: ${formatMetric(d.p.m2)} | M-3: ${formatMetric(d.p.m3)} | LY: ${formatMetric(d.p.ly)})
-
-Comparativas mensuales basadas en PROY (estimación del Excel, no cierre real).`;
+• Prepago: Act *${formatMetric(d.p.act)}* (Proy: ${formatMetric(d.p.proy)} | M-1: ${formatMetric(d.p.m1)} | M-2: ${formatMetric(d.p.m2)} | M-3: ${formatMetric(d.p.m3)} | LY: ${formatMetric(d.p.ly)})`;
 
       const tempArea = document.createElement("textarea");
       tempArea.value = report;

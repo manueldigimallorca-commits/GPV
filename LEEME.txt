@@ -1,5 +1,5 @@
 ============================================================
-  GPV · Visor Tactico  (v5.0.5)
+  GPV · Visor Tactico  (v5.0.6)
 ============================================================
 
 Que es
@@ -121,6 +121,10 @@ Formatos de Excel admitidos:
 
 Actualizaciones
 ---------------
+v5.0.6: en la ficha del distribuidor se muestran siempre Fibra
+y TV, aunque no tenga acceso a Fibra. Se oculta la Comparativa
+de ventas.
+
 v5.0.5: la cartera guardada en versiones anteriores (sin filtro de
 activos) se descarta al abrir la app y pide cargar el Excel de nuevo.
 La actualizacion del service worker se aplica automaticamente al abrir
