@@ -1,5 +1,5 @@
 ============================================================
-  GPV · Visor Tactico  (v5.0.11)
+  GPV · Visor Tactico  (v5.0.12)
 ============================================================
 
 Que es
@@ -121,6 +121,10 @@ Formatos de Excel admitidos:
 
 Actualizaciones
 ---------------
+v5.0.12: pildora "Objetivo X · Y %" en cada tarjeta de producto, periodo
+del CDM en la portada y boton "Prioridades" con avisos de ventas a cero,
+objetivo bajo y bonos altos con prepago bajo.
+
 v5.0.11: en Evolucion de ventas, los ceros se muestran en rojo solo
 cuando el producto tiene actividad en otro periodo; si el producto no
 tiene actividad, los ceros se ven en gris.

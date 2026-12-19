@@ -1,4 +1,4 @@
-/* gpv-style:v5.0.11 */
+/* gpv-style:v5.0.12 */
 /* GPV: una libreta de campo, no un panel de administración. */
 @font-face {
   font-family: 'Public Sans';
@@ -8,7 +8,7 @@
   font-display: swap;
 }
 :root {
-  --gpv-style-version: 'v5.0.11';
+  --gpv-style-version: 'v5.0.12';
   color-scheme: light;
   --ink: #001e4d;
   --blue: #0057b8;
@@ -206,6 +206,28 @@ input:focus-visible, textarea:focus-visible { outline-offset: 2px; }
 .goals-actions { display: flex; gap: 12px; margin-top: 22px; }
 .goals-actions button { flex: 1; padding: 10px 12px; min-height: 48px; border-radius: 8px; font-size: 14px; font-weight: 650; }
 .goals-cancel { border: 1px solid var(--line); color: var(--ink); }
+#alertsModal { position: fixed; inset: 0; z-index: 70; background: rgba(15, 23, 42, .62); display: flex; align-items: center; justify-content: center; padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+#alertsModal.hidden { display: none !important; }
+#alertsPanel { background: var(--paper); color: var(--ink); width: 100%; max-width: 480px; max-height: 90vh; max-height: 90dvh; overflow-y: auto; overscroll-behavior: contain; border-radius: 16px; box-shadow: 0 18px 60px #001e4d33; }
+#alertsHint { font-size: 14px; color: var(--muted); line-height: 1.6; }
+#alertsEmpty { margin-top: 18px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: #f7faff; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.alerts-list { margin-top: 16px; display: flex; flex-direction: column; gap: 18px; }
+.alerts-group h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; font-size: 13px; font-weight: 700; color: var(--blue); margin: 0 0 6px; }
+.alerts-group h3 span { font-size: 11px; font-weight: 600; color: var(--muted); }
+.alerts-group ul { list-style: none; padding: 0; margin: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.alerts-group li { padding: 10px 12px; cursor: pointer; }
+.alerts-group li + li { border-top: 1px solid var(--line); }
+.alerts-group li:hover, .alerts-group li:active { background: #f4f8fc; }
+.alerts-dealer { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.alerts-dealer strong { font-size: 13px; font-weight: 650; overflow-wrap: anywhere; }
+.alerts-dealer span { font-size: 11px; color: var(--muted); white-space: nowrap; }
+.alerts-detail { display: block; margin-top: 3px; font-size: 11px; color: var(--muted); line-height: 1.45; }
+/* Píldora Objetivo X · Y % en la cabecera de cada tarjeta de producto */
+.obj-pill { display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 999px; font-size: 10px; line-height: 1.4; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.obj-pill.hidden { display: none !important; }
+.obj-pill[data-level='low'] { color: #0057b8; background: #e8f1ff; }
+.obj-pill[data-level='medium'] { color: #087f8c; background: #e3f6f7; }
+.obj-pill[data-level='high'] { color: #087f5b; background: #e4f5ee; }
 .dealer-bottom-space { display: none; }
 @media (min-width: 640px) {
   .welcome-panel { grid-template-columns: 1.1fr 1fr; }

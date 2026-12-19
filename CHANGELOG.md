@@ -2,6 +2,21 @@
 
 Todas las versiones relevantes de la app. La versión activa se declara en `sw.js` (`VERSION`) y en `<meta name="app-version">` de `index.html`.
 
+## v5.0.12 — 2026-12-19
+
+- **Píldora "Objetivo X · Y %"** en la cabecera de cada tarjeta de producto de la ficha:
+  - Solo aparece si el dealer tiene objetivo > 0 en ese producto.
+  - `%` = `Proy / Obj` calculado con los valores sin redondear del Excel (coincide con el `Cump` del CDM).
+  - Colores por nivel como en portada: verde ≥85 %, teal ≥60 %, azul <60 %.
+  - El número de objetivo se formatea con 2 decimales si es <1, 1 decimal si es <10 y entero si es ≥10.
+- **Periodo del CDM en la portada**: se obtiene de la fecha de modificación interna del Excel (respaldo: fecha del archivo) y se muestra como `CDM Dic 2026 · Importado: …`.
+- **Botón "Prioridades (N)"** en la portada, con modal agrupado por tipo de alerta:
+  1. **Ventas a cero con actividad previa**: ACT = 0 y M-1 > 0 (36 dealers en el CDM de diciembre).
+  2. **Objetivo bajo (< 60 %)**: solo productos con proyección > 0 (18 dealers).
+  3. **Bonos altos con Prepago bajo**: Bonos ≥ 100 y Prepago ≤ 5 (6 dealers).
+  - Pulsar un dealer abre su ficha. Las visitas no se incluyen en las alertas.
+- Versión `v5.0.12` en `sw.js`, `index.html`, `assets/app.css` y `LEEME.txt`.
+
 ## v5.0.11 — 2026-12-19
 
 - **Ceros con color en "Evolución de ventas"** (opción A):

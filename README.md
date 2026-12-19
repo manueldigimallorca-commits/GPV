@@ -33,6 +33,12 @@ Aplicación web (PWA) para consultar la cartera de distribuidores antes de una v
 - Mapeo de columnas por cabecera, no por posición fija.
 - Compatible con el CDM de diciembre: **118 distribuidores activos** (de 180 filas) y 202 columnas.
 
+### Ficha, periodo y prioridades
+
+- **Píldora "Objetivo X · Y %"** en la cabecera de cada tarjeta de producto (solo si el dealer tiene objetivo > 0). El % es `Proy/Obj` con los valores sin redondear del Excel.
+- **Periodo del CDM** visible en la portada (`CDM Dic 2026 · Importado: …`), tomado de la fecha de modificación del Excel.
+- **Prioridades (N)**: modal en la portada con tres grupos de alertas: ventas a cero con actividad previa (ACT = 0 y M-1 > 0), objetivo bajo (< 60 % con proyección > 0) y bonos altos con Prepago bajo (Bonos ≥ 100 y Prepago ≤ 5).
+
 ### Identificador aislado (no mezclar con la app antigua)
 
 GitHub Pages sirve todos los proyectos bajo el mismo origen (`manueldigimallorca-commits.github.io`), por lo que `localStorage` y `Cache Storage` se comparten entre rutas. Para que la app nueva no lea datos ni caché de versiones anteriores:

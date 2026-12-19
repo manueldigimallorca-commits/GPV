@@ -2,7 +2,7 @@
 <html lang="es" class="h-full">
 <head>
   <meta charset="UTF-8">
-  <meta name="app-version" content="v5.0.11">
+  <meta name="app-version" content="v5.0.12">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>GPV | Consulta Pre-Visita</title>
   
@@ -48,8 +48,8 @@
       #settingsPanel { border-radius: 1rem; }
     }
   </style>
-  <link rel="stylesheet" href="./assets/utilities.css?v=v5.0.11">
-  <link rel="stylesheet" href="./assets/app.css?v=v5.0.11">
+  <link rel="stylesheet" href="./assets/utilities.css?v=v5.0.12">
+  <link rel="stylesheet" href="./assets/app.css?v=v5.0.12">
 </head>
 
 <body class="bg-slate-100 text-slate-800 antialiased font-sans min-h-full flex flex-col selection:bg-brand-yellow selection:text-brand-navy">
@@ -192,7 +192,10 @@
           Cambiar Excel
         </button>
       </div>
-      <button id="editGoalsBtn" type="button" class="goals-trigger" onclick="window.openGoals()">Ver objetivos</button>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="editGoalsBtn" type="button" class="goals-trigger" onclick="window.openGoals()">Ver objetivos</button>
+        <button id="alertsBtn" type="button" class="goals-trigger" onclick="window.openAlerts()">Prioridades (0)</button>
+      </div>
       <section id="portfolioTotals" aria-labelledby="portfolioTotalsTitle" role="status">
         <div class="totals-heading">
           <h3 id="portfolioTotalsTitle">Ventas actuales</h3>
@@ -391,6 +394,7 @@
             <span class="w-2.5 h-2.5 rounded-full bg-brand-cyan"></span>
             <span class="text-xs font-black text-slate-900">Fibra</span>
           </div>
+          <span id="fibObjPill" class="obj-pill hidden"></span>
         </div>
 
         <!-- Tabla 6 columnas: siempre visible, aunque no haya acceso actual a Fibra -->
@@ -429,6 +433,7 @@
             <span class="w-2.5 h-2.5 rounded-full bg-violet-600"></span>
             <span class="text-xs font-black text-slate-900">TV</span>
           </div>
+          <span id="tvObjPill" class="obj-pill hidden"></span>
         </div>
         <div class="grid grid-cols-6 gap-1 text-center bg-slate-50 p-2 rounded-lg border border-slate-100">
           <div class="actual-cell">
@@ -465,6 +470,7 @@
             <span class="w-2.5 h-2.5 rounded-full bg-brand-blue"></span>
             <span class="text-xs font-black text-slate-900">Móvil pospago</span>
           </div>
+          <span id="movObjPill" class="obj-pill hidden"></span>
         </div>
 
         <div class="grid grid-cols-6 gap-1 text-center bg-slate-50 p-2 rounded-lg border border-slate-100">
@@ -502,6 +508,7 @@
             <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
             <span class="text-xs font-black text-slate-900">Prepago</span>
           </div>
+          <span id="preObjPill" class="obj-pill hidden"></span>
         </div>
 
         <div class="grid grid-cols-6 gap-1 text-center bg-slate-50 p-2 rounded-lg border border-slate-100">
@@ -657,7 +664,7 @@
       </div>
 
       <div class="px-4 py-2 border-t border-slate-200 text-[10px] text-slate-400 flex items-center justify-between">
-        <span>GPV · v5.0.11</span>
+        <span>GPV · v5.0.12</span>
         <span>Sin datos precargados</span>
       </div>
     </div>
@@ -710,6 +717,22 @@
     </section>
   </div>
 
+  <!-- Prioridades / alertas -->
+  <div id="alertsModal" class="hidden" onclick="if (event.target === this) window.closeAlerts()">
+    <section id="alertsPanel" role="dialog" aria-modal="true" aria-labelledby="alertsTitle" tabindex="-1">
+      <div class="goals-dialog-heading">
+        <h2 id="alertsTitle">Prioridades</h2>
+        <button type="button" class="goals-close" onclick="window.closeAlerts()" aria-label="Cerrar prioridades">✕</button>
+      </div>
+      <div class="goals-body">
+        <p id="alertsHint">Dealers con avisos según el CDM: ventas a cero con actividad previa, objetivo bajo (&lt; 60 %) y bonos altos con Prepago bajo.</p>
+        <div id="alertsList" class="alerts-list"></div>
+        <p id="alertsEmpty" class="hidden">No hay prioridades ahora mismo.</p>
+        <div class="goals-actions"><button type="button" class="goals-cancel" onclick="window.closeAlerts()">Cerrar</button></div>
+      </div>
+    </section>
+  </div>
+
   <!-- ================= LOGIC & REAL EXCEL PARSER ================= -->
   <script>
 
@@ -730,6 +753,7 @@
     const DEALER_ALIASES = new Map();
     let settingsReturnFocus = null;
     let goalsReturnFocus = null;
+    let alertsReturnFocus = null;
     const GOAL_PRODUCTS = [
       { key: 'fib', label: 'Fibra', output: 'goalFibraPercent', total: 'totalFibraAct', obj: 'goalFibraObj', proy: 'goalFibraProy', pct: 'goalFibraPct', target: 'goalFibraTarget' },
       { key: 'tv', label: 'TV', output: 'goalTvPercent', total: 'totalTvAct', obj: 'goalTvObj', proy: 'goalTvProy', pct: 'goalTvPct', target: 'goalTvTarget' },
@@ -752,6 +776,20 @@
         window.selectDealer(row.getAttribute('data-dealer-id'));
       });
       document.addEventListener('keydown', (ev) => {
+        const alertsModal = document.getElementById('alertsModal');
+        if (alertsModal && !alertsModal.classList.contains('hidden')) {
+          if (ev.key === 'Escape') { ev.preventDefault(); window.closeAlerts(); }
+          if (ev.key === 'Tab') {
+            const controls = [...alertsModal.querySelectorAll('button, [data-dealer-id]')].filter(el => el.getClientRects().length);
+            const first = controls[0], last = controls[controls.length - 1];
+            if (ev.shiftKey && (document.activeElement === first || document.activeElement === document.getElementById('alertsPanel'))) {
+              ev.preventDefault(); last?.focus();
+            } else if (!ev.shiftKey && document.activeElement === last) {
+              ev.preventDefault(); first?.focus();
+            }
+          }
+          return;
+        }
         const goalsModal = document.getElementById('goalsModal');
         if (!goalsModal.classList.contains('hidden')) {
           if (ev.key === 'Escape') { ev.preventDefault(); window.closeGoals(); }
@@ -806,7 +844,7 @@
           let meta = {};
           try { meta = JSON.parse(localStorage.getItem(STORAGE_KEY_META) || '{}') || {}; } catch(e) {}
 
-          // Las carteras guardadas antes de la v5.0.11 no estaban filtradas por
+          // Las carteras guardadas antes de la v5.0.12 no estaban filtradas por
           // "Status Dealer" (incluían inactivos). Sin el Excel no se puede saber
           // cuáles eran inactivos: se descartan y se pide cargar el Excel de nuevo.
           if (meta.filterSchema !== 1) {
@@ -899,6 +937,7 @@
         CURRENT_BONOS_MODE = meta.hoja === 'Base General' ? 'pending' : 'hidden';
       }
       renderPortadaSummary(totals);
+      updateAlertsButton();
       const countEl = document.getElementById('dbDealersCount');
       const dateEl = document.getElementById('dbLastUpdated');
       const badge = document.getElementById('syncStatusBadge');
@@ -919,8 +958,9 @@
       if (label) label.textContent = 'distribuidores en tu cartera';
 
       const who = meta.comercial ? `${meta.comercial} · ` : '';
+      const period = meta.periodo ? `CDM ${meta.periodo} · ` : '';
       if (dateEl) {
-        dateEl.textContent = `${who}Importado: ${dateStr}${fileName ? ' (' + fileName + ')' : ''}`;
+        dateEl.textContent = `${who}${period}Importado: ${dateStr}${fileName ? ' (' + fileName + ')' : ''}`;
       }
       if (badge) {
         badge.textContent = 'Excel Activo';
@@ -932,6 +972,13 @@
     function formatWhole(value) {
       return typeof value === 'number' && Number.isFinite(value)
         ? Math.round(value).toLocaleString('es-ES') : 's/d';
+    }
+
+    // Número de objetivo por dealer: 2 decimales si <1, 1 decimal si <10, entero si >=10.
+    function formatGoalNumber(value) {
+      if (typeof value !== 'number' || !Number.isFinite(value)) return '—';
+      const digits = value < 1 ? 2 : value < 10 ? 1 : 0;
+      return value.toLocaleString('es-ES', { minimumFractionDigits: 0, maximumFractionDigits: digits });
     }
 
     function formatRatioPercent(ratio) {
@@ -1024,6 +1071,81 @@
       goalsReturnFocus?.focus();
     };
 
+    // --- PRIORIDADES / ALERTAS (calculadas sobre la cartera cargada) ---
+    const ALERT_PRODUCTS = [['fib', 'Fibra'], ['mov', 'Móvil'], ['p', 'Prepago'], ['tv', 'TV']];
+
+    function computeDealerAlerts() {
+      const zero = [], low = [], bonus = [];
+      for (const d of Object.values(CURRENT_DEALERS_MAP)) {
+        const zeroItems = [];
+        const lowItems = [];
+        for (const [key, label] of ALERT_PRODUCTS) {
+          const m = d[key] || {};
+          // 1) Ventas a cero con actividad previa (caída a cero este mes).
+          if (m.act === 0 && typeof m.m1 === 'number' && m.m1 > 0) {
+            zeroItems.push(`${label}: 0 este mes (M-1: ${formatMetric(m.m1)})`);
+          }
+          // 2) Objetivo bajo: menos del 60 % y con proyección > 0.
+          if (typeof m.obj === 'number' && m.obj > 0 && typeof m.proy === 'number' && m.proy > 0 &&
+              typeof m.cump === 'number' && m.cump < 0.6) {
+            lowItems.push(`${label}: ${Math.round(m.cump * 100)} % (Proy ${formatMetric(m.proy)} / Obj ${formatGoalNumber(m.obj)})`);
+          }
+        }
+        if (zeroItems.length) zero.push({ id: d.id, n: d.n, detail: zeroItems.join(' · ') });
+        if (lowItems.length) low.push({ id: d.id, n: d.n, detail: lowItems.join(' · ') });
+        // 3) Bonos altos con Prepago bajo (descompensado).
+        if (typeof d.bonos === 'number' && d.bonos >= 100 && typeof d.p?.act === 'number' && d.p.act <= 5) {
+          bonus.push({ id: d.id, n: d.n, detail: `Bonos ${formatMetric(d.bonos)} · Prepago ${formatMetric(d.p.act)}` });
+        }
+      }
+      const byName = (a, b) => String(a.n || '').localeCompare(String(b.n || ''), 'es');
+      return { zero: zero.sort(byName), low: low.sort(byName), bonus: bonus.sort(byName) };
+    }
+
+    function updateAlertsButton() {
+      const btn = document.getElementById('alertsBtn');
+      if (!btn) return;
+      const a = computeDealerAlerts();
+      const ids = new Set();
+      [a.zero, a.low, a.bonus].forEach(list => list.forEach(item => ids.add(item.id)));
+      btn.textContent = `Prioridades (${ids.size})`;
+    }
+
+    window.openAlerts = function() {
+      alertsReturnFocus = document.activeElement;
+      const a = computeDealerAlerts();
+      const groups = [
+        { title: 'Ventas a cero con actividad previa', note: 'ACT = 0 y M-1 > 0', items: a.zero },
+        { title: 'Objetivo bajo (< 60 %)', note: 'solo productos con proyección > 0', items: a.low },
+        { title: 'Bonos altos con Prepago bajo', note: 'Bonos ≥ 100 y Prepago ≤ 5', items: a.bonus }
+      ];
+      const list = document.getElementById('alertsList');
+      const empty = document.getElementById('alertsEmpty');
+      const html = groups.filter(g => g.items.length).map(g => `
+        <section class="alerts-group">
+          <h3>${escapeHtml(g.title)} <span>${g.items.length} dealer${g.items.length === 1 ? '' : 's'} · ${escapeHtml(g.note)}</span></h3>
+          <ul>
+            ${g.items.map(it => `
+              <li data-dealer-id="${escapeHtml(it.id)}" role="button" tabindex="0" aria-label="Ver ${escapeHtml(it.n)}">
+                <div class="alerts-dealer"><strong>${escapeHtml(it.n)}</strong><span>ID ${escapeHtml(it.id)}</span></div>
+                <span class="alerts-detail">${escapeHtml(it.detail)}</span>
+              </li>`).join('')}
+          </ul>
+        </section>`).join('');
+      if (list) list.innerHTML = html;
+      if (empty) empty.classList.toggle('hidden', !!html);
+      document.getElementById('alertsModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      document.getElementById('alertsPanel').focus();
+    };
+
+    window.closeAlerts = function() {
+      const modal = document.getElementById('alertsModal');
+      if (modal) modal.classList.add('hidden');
+      document.body.style.overflow = '';
+      alertsReturnFocus?.focus();
+    };
+
     // --- ALIAS / RÓTULO COMERCIAL HELPERS ---
     function getDealerAlias(id) {
       if (!DEALER_ALIASES.has(id)) DEALER_ALIASES.set(id, localStorage.getItem(ALIAS_KEY_PREFIX + id) || '');
@@ -1066,6 +1188,22 @@
     window.triggerUpload = function() {
       document.getElementById('excelFileInput').click();
     };
+
+    // Periodo del CDM: fecha de modificación interna del Excel (o del archivo como respaldo).
+    function getWorkbookPeriod(workbook, file) {
+      let date = null;
+      const props = workbook && workbook.Props;
+      if (props && props.ModifiedDate) {
+        const parsed = new Date(props.ModifiedDate);
+        if (!isNaN(parsed.getTime())) date = parsed;
+      }
+      if (!date && file && typeof file.lastModified === 'number') {
+        const parsed = new Date(file.lastModified);
+        if (!isNaN(parsed.getTime())) date = parsed;
+      }
+      if (date) return `${MONTHS_ES[date.getMonth()]} ${date.getFullYear()}`;
+      return '';
+    }
 
     // El CDM actual trae varias hojas (Portada, Ventas Coord, ... Base General, Backoffice).
     // La cartera está en "Base General". Si no existe, buscamos una hoja cuyo
@@ -1203,6 +1341,7 @@
           comerciales: result.comerciales,
           hoja: sheetInfo.name,
           portada: portada,
+          periodo: getWorkbookPeriod(workbook, file),
           filterSchema: 1,
           bonosSchema: 1,
           bonosDisponible: result.hasBonos
@@ -1308,6 +1447,12 @@
       const idxTvM2     = getColIdx(['digi tv m-2', 'tv m-2'], 38);
       const idxTvM1     = getColIdx(['digi tv m-1', 'tv m-1'], 39);
 
+      // Objetivos por dealer (columnas Obj ...)
+      const idxObjFib   = getColIdx(['obj fibra']);
+      const idxObjMov   = getColIdx(['obj pospago', 'obj movil']);
+      const idxObjPrep  = getColIdx(['obj prepago']);
+      const idxObjTv    = getColIdx(['obj digi tv', 'obj tv']);
+
       const required = [
         ['ID', idxId], ['Nombre distribuidor', idxName], ['Comercial', idxComercial],
         ['Fibra', idxFibAct], ['Proy Fibra', idxFibProy], ['Fibra M-1', idxFibM1], ['Fibra LY', idxFibLy],
@@ -1322,6 +1467,14 @@
         const n = Number(String(row[idx]).trim().replace(',', '.'));
         return Number.isFinite(n) && n >= 0 ? Math.round(n) : null;
       };
+
+      const getDec = (row, idx) => {
+        if (idx === -1 || idx === undefined || row[idx] == null || String(row[idx]).trim() === '') return null;
+        const n = Number(String(row[idx]).trim().replace(',', '.'));
+        return Number.isFinite(n) && n >= 0 ? n : null;
+      };
+
+      const calcCump = (proy, obj) => (typeof proy === 'number' && typeof obj === 'number' && obj > 0) ? proy / obj : null;
 
       for (let i = 1; i < matrix.length; i++) {
         const row = matrix[i];
@@ -1355,6 +1508,16 @@
 
         const ffParsed = idxFechaF !== -1 ? parseExcelDateSerial(row[idxFechaF]) : { label: "", isNew: false };
 
+        // Objetivos y % objetivo (Proy/Obj con los valores sin redondear para que coincida con el CDM).
+        const rawProyFib  = getDec(row, idxFibProy);
+        const rawProyMov  = getDec(row, idxMovProy);
+        const rawProyPrep = getDec(row, idxPrepProy);
+        const rawProyTv   = getDec(row, idxTvProy);
+        const objFib  = getDec(row, idxObjFib);
+        const objMov  = getDec(row, idxObjMov);
+        const objPrep = getDec(row, idxObjPrep);
+        const objTv   = getDec(row, idxObjTv);
+
         out[rawId] = {
           id: rawId,
           st: rawStatus,
@@ -1375,7 +1538,9 @@
             m1: getInt(row, idxPrepM1),
             act: getInt(row, idxPrepAct),
             proy: getInt(row, idxPrepProy),
-            ly: getInt(row, idxPrepLy)
+            ly: getInt(row, idxPrepLy),
+            obj: objPrep,
+            cump: calcCump(rawProyPrep, objPrep)
           },
           mov: {
             m3: getInt(row, idxMovM3),
@@ -1383,7 +1548,9 @@
             m1: getInt(row, idxMovM1),
             act: getInt(row, idxMovAct),
             proy: getInt(row, idxMovProy),
-            ly: getInt(row, idxMovLy)
+            ly: getInt(row, idxMovLy),
+            obj: objMov,
+            cump: calcCump(rawProyMov, objMov)
           },
           fib: {
             m3: getInt(row, idxFibM3),
@@ -1391,14 +1558,18 @@
             m1: getInt(row, idxFibM1),
             act: getInt(row, idxFibAct),
             proy: getInt(row, idxFibProy),
-            ly: getInt(row, idxFibLy)
+            ly: getInt(row, idxFibLy),
+            obj: objFib,
+            cump: calcCump(rawProyFib, objFib)
           },
           tv: {
             m3: getInt(row, idxTvM3),
             m2: getInt(row, idxTvM2),
             m1: getInt(row, idxTvM1),
             act: getInt(row, idxTvAct),
-            proy: getInt(row, idxTvProy)
+            proy: getInt(row, idxTvProy),
+            obj: objTv,
+            cump: calcCump(rawProyTv, objTv)
           }
         };
       }
@@ -1515,6 +1686,10 @@
     window.selectDealer = function(idOrQuery) {
       if (!idOrQuery) return false;
 
+      // Si venimos del modal de Prioridades, se cierra al abrir la ficha.
+      const openAlertsModal = document.getElementById('alertsModal');
+      if (openAlertsModal && !openAlertsModal.classList.contains('hidden')) window.closeAlerts();
+
       const q = String(idOrQuery).trim();
       const qLow = q.toLowerCase();
       const dropdown = document.getElementById('autocompleteList');
@@ -1599,10 +1774,32 @@
       }
     }
 
+    // Píldora "Objetivo X · Y %" en la cabecera de cada tarjeta (solo si el dealer tiene objetivo > 0).
+    function renderDealerObjectives(d) {
+      const items = [
+        { key: 'fib', id: 'fibObjPill' },
+        { key: 'tv', id: 'tvObjPill' },
+        { key: 'mov', id: 'movObjPill' },
+        { key: 'p', id: 'preObjPill' }
+      ];
+      for (const { key, id } of items) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const m = d[key] || {};
+        const ok = typeof m.obj === 'number' && m.obj > 0 && typeof m.cump === 'number' && Number.isFinite(m.cump);
+        el.classList.toggle('hidden', !ok);
+        if (!ok) { el.textContent = ''; el.removeAttribute('data-level'); continue; }
+        const pct = m.cump * 100;
+        el.textContent = `Objetivo ${formatGoalNumber(m.obj)} · ${Math.round(pct).toLocaleString('es-ES')} %`;
+        el.dataset.level = pct >= 85 ? 'high' : pct >= 60 ? 'medium' : 'low';
+      }
+    }
+
     function renderDealerCard(d) {
       activeDealer = d;
       saveToRecents(d);
       orderDealerSalesCards(!!d.f_acc);
+      renderDealerObjectives(d);
 
       const setTxt = (id, val) => {
         const el = document.getElementById(id);
