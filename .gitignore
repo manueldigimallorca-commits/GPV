@@ -1,0 +1,29 @@
+# Datos reales: NUNCA subir a un repositorio publico
+datos/
+_web/
+dump.txt
+
+# Cualquier Excel/CSV en cualquier carpeta del proyecto: solo uso local
+*.xlsx
+*.xls
+*.xlsm
+*.xlsb
+*.csv
+~$*
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+
+# Temporales
+*.tmp
+*.log

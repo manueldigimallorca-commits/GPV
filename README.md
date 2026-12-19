@@ -1,0 +1,148 @@
+# Cartera GPV · Visor Táctico
+
+Aplicación web (PWA) para consultar la cartera de distribuidores antes de una visita: ventas, previsiones, objetivos y alertas tácticas. Funciona sin conexión y guarda los datos solo en el dispositivo.
+
+**Demo / pruebas:** https://manueldigimallorca-commits.github.io/CarteraGPV-v5/
+
+> La app **no incluye ningún Excel ni cartera precargada**. Cada comercial carga su propio CDM desde la pantalla de inicio.
+
+---
+
+## Novedades de la v5
+
+### Portada desde la hoja `Portada` del CDM
+
+- Las tarjetas de **Ventas actuales** muestran, por producto, la cifra `Proy` de la hoja `Portada` y a su lado el **% del objetivo calculado sobre la proyección** (`Cump`).
+- El enlace **Ver objetivos** abre una tabla de solo lectura con objetivo, proyección y % de cada servicio (Fibra, TV, Pospago y Prepago). Los objetivos ya no se editan a mano: vienen del CDM.
+- La hoja se localiza por su nombre (`Portada`) y cada valor por su etiqueta (`Proy Fibra`, `Obj fibra`, `Cump fibra`, etc.), no por celdas fijas.
+- Si el Excel no trae hoja `Portada` (modelos antiguos), la portada muestra la suma de `ACT` como antes y "Ver objetivos" avisa de que no hay objetivos.
+
+### Datos de cartera
+
+- La cartera se lee de la hoja **`Base General`** (se busca por nombre; si no existe, se detecta una hoja con `ID` y `Nombre distribuidor`).
+- Mapeo de columnas por cabecera, no por posición fija.
+- Compatible con el CDM de diciembre: 180 distribuidores y 202 columnas.
+
+### Identificador aislado (no mezclar con la app antigua)
+
+GitHub Pages sirve todos los proyectos bajo el mismo origen (`manueldigimallorca-commits.github.io`), por lo que `localStorage` y `Cache Storage` se comparten entre rutas. Para que la app nueva no lea datos ni caché de versiones anteriores:
+
+| Recurso | v5 |
+|---|---|
+| Base de datos local | `cgpv5_dealers_db` |
+| Metadatos | `cgpv5_dealers_meta` |
+| Recientes | `cgpv5_recents` |
+| Notas | prefijo `cgpv5_notes_` |
+| Rótulos | prefijo `cgpv5_alias_` |
+| Caché del service worker | `cartera-gpv-v5-static-<VERSION>` |
+| `id` del manifest | `./index.html?app=cartera-gpv-v5` |
+
+La app nueva no borra ni modifica las claves de la app antigua (no hay migración automática; los datos antiguos quedan intactos en el dispositivo).
+
+---
+
+## Uso
+
+1. Abre la URL de la app en el móvil (HTTPS o `localhost`).
+2. Pulsa **Cargar mi Excel** y elige el archivo CDM (`.xlsx`).
+3. La portada y el buscador se activan con tu cartera.
+4. Ajustes (⚙️) → exportar/importar copia de seguridad, cambiar Excel o borrar los datos del dispositivo.
+5. Menú del navegador → **Añadir a pantalla de inicio** (o el botón de instalación cuando aparece).
+
+La app admite búsqueda por **ID, nombre, código postal o rótulo**, con teclado completo (letras y números).
+
+---
+
+## Excel
+
+El Excel **no se guarda en el repositorio** (ver `.gitignore`: `datos/`, `*.xlsx`, `*.xls`, `*.csv`). Se usa únicamente en local para pruebas y desarrollo.
+
+Hojas que utiliza la app:
+
+- **`Base General`**: cartera de distribuidores. Columnas relevantes: `Coordinador`, `Comercial Db5`, `ID`, `Nombre distribuidor`, `Código postal`, `Acceso a Fibra`, `Fecha firma`, `MUNICIPIO`, `Nombre Subzona`, `Tipo huella.1`, `Categoría Fibra 2026`, `Categoría Prepago 2026`, `Fibra`, `Movil`, `Prepago`, `Digi Tv`, `Proy …`, `… M-1/M-2/M-3/LY`.
+- **`Portada`**: bloques por servicio con `Proy`, `Obj` y `Cump` (Fibra, Móvil/Pospago, Prepago y TV). La fila de etiquetas va encima de la fila de valores.
+
+El lector (SheetJS) se ejecuta íntegramente en el navegador; el archivo no se envía a ningún servidor.
+
+---
+
+## Estructura
+
+```
+CarteraGPV-v5/
+├── index.html                Aplicación completa
+├── manifest.webmanifest      Manifest PWA
+├── sw.js                     Service worker (paquete offline por versión)
+├── LEEME.txt                 Instrucciones para comerciales
+├── README.md                 Este archivo
+├── CHANGELOG.md              Historial de cambios
+├── .nojekyll                 Necesario para GitHub Pages
+├── .gitignore                Excluye datos/ y Excel
+├── .opencode/                Configuración del proyecto (agentes/skills)
+├── assets/
+│   ├── app.css               Estilos propios
+│   ├── utilities.css         Utilidades Tailwind compiladas (sin CDN)
+│   ├── vendor/xlsx.full.min.js  SheetJS local
+│   └── fonts/                Public Sans local + licencias
+├── styles/utilities.css      Fuente para recompilar Tailwind
+├── icons/                    Iconos PWA
+└── datos/                    (local, ignorado por git) Excel de pruebas
+```
+
+No hay peticiones a CDNs ni a terceros: todo el paquete se sirve desde la propia carpeta y queda cacheado para uso sin conexión.
+
+---
+
+## Desarrollo y actualizaciones
+
+- **Versión**: se declara en `sw.js` (`VERSION`) y debe coincidir con:
+  - `<meta name="app-version" content="vX.Y.Z">` en `index.html`
+  - las hojas enlazadas `assets/utilities.css?v=vX.Y.Z` y `assets/app.css?v=vX.Y.Z`
+  - el comentario inicial de `assets/app.css` (`/* cartera-gpv-style:vX.Y.Z */`) y `--gpv-style-version`
+  - Si algo no coincide, el service worker no se activa (protección contra mezclar versiones).
+- Tras cambiar el HTML o CSS hay que subir la versión para que los móviles reciban la nueva caché.
+- Las actualizaciones del service worker esperan confirmación para no interrumpir una visita en curso.
+- Para regenerar utilidades Tailwind (si se añaden clases nuevas que no estén en `utilities.css`):
+
+  ```
+  npx --yes tailwindcss@3.4.19 -c tools/tailwind.config.cjs -i styles/utilities.css -o assets/utilities.css --minify
+  ```
+
+- Prueba local:
+
+  ```
+  python -m http.server 8000
+  ```
+
+  y abre `http://localhost:8000/`.
+
+- Pruebas de la app (si existen en `tests/`):
+
+  ```
+  node --test tests/app.test.cjs
+  ```
+
+---
+
+## Publicación
+
+- Repositorio: https://github.com/manueldigimallorca-commits/CarteraGPV-v5
+- GitHub Pages se sirve desde la rama `main`, carpeta raíz (`/`), con `.nojekyll`.
+- URL pública: https://manueldigimallorca-commits.github.io/CarteraGPV-v5/
+
+> **Importante:** los archivos de `datos/` (Excel reales) están en `.gitignore` y no deben subirse nunca al repositorio.
+
+---
+
+## Privacidad
+
+- La cartera, los objetivos leídos del Excel, las notas, los rótulos y el historial se guardan solo en `localStorage` del navegador del dispositivo.
+- No hay cuentas, servidores ni sincronización.
+- La copia de seguridad (`.json`) se descarga localmente y se restaura solo si el usuario la importa.
+- La app avisa si se carga un Excel de otro comercial en un dispositivo que ya tiene una cartera.
+
+---
+
+## Licencias de terceros
+
+Ver `assets/vendor/LICENSE.txt`, `assets/vendor/SOURCES.txt`, `assets/vendor/TAILWIND-LICENSE.txt` y `assets/fonts/LICENSE.txt`. Incluye SheetJS CE (Apache-2.0), utilidades Tailwind CSS (MIT) y fuente Public Sans (SIL OFL 1.1).
