@@ -2,6 +2,16 @@
 
 Todas las versiones relevantes de la app. La versión activa se declara en `sw.js` (`VERSION`) y en `<meta name="app-version">` de `index.html`.
 
+## v5.0.10 — 2026-12-19
+
+- **Nueva tarjeta "Bonos activados mes en curso"** en "Evolución de ventas", justo debajo de Prepago:
+  - Con Fibra habilitada: Fibra · Móvil pospago · Prepago · **Bonos** · TV.
+  - Sin Fibra habilitada: Prepago · **Bonos** · Móvil pospago · Fibra · TV.
+  - El valor por dealer se lee de la columna **`Recuento`** (columna `GE`) de `Base General`: es el mismo campo que el pivote `Ventas Coord` muestra como "Bonos activados" (suma 7.110 en el CDM de diciembre). En blanco → 0.
+  - Si el Excel no trae esa columna (formato antiguo `CDM Movil`), la tarjeta se oculta.
+  - Las carteras guardadas antes de esta versión muestran "—" y avisan de recargar el Excel para ver los bonos (el dato no estaba guardado).
+- Versión `v5.0.10` en `sw.js`, `index.html`, `assets/app.css` y `LEEME.txt`.
+
 ## v5.0.9 — 2026-12-19
 
 - Se quita la etiqueta **"Servicio TV"** de la tarjeta de TV en "Evolución de ventas".

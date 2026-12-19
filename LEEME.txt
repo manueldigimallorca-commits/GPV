@@ -1,5 +1,5 @@
 ============================================================
-  GPV · Visor Tactico  (v5.0.9)
+  GPV · Visor Tactico  (v5.0.10)
 ============================================================
 
 Que es
@@ -121,6 +121,9 @@ Formatos de Excel admitidos:
 
 Actualizaciones
 ---------------
+v5.0.10: nueva tarjeta "Bonos activados mes en curso" en la ficha, justo
+debajo de Prepago. Se lee de la columna Recuento (GE) de Base General.
+
 v5.0.9: se quita la etiqueta "Servicio TV" de la tarjeta TV.
 
 v5.0.8: "Fibra Smart" pasa a llamarse "Fibra". El orden de las tarjetas

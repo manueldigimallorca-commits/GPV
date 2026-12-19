@@ -71,7 +71,8 @@ La app acepta los **dos formatos de CDM** que hay en circulación, sin cambiar n
 
 ### Formato nuevo (CDM con varias hojas)
 
-- **`Base General`**: cartera de distribuidores. Columnas relevantes: `Coordinador`, `Comercial Db5`, `ID`, `Nombre distribuidor`, `Código postal`, `Status Dealer`, `Acceso a Fibra`, `Fecha firma`, `MUNICIPIO`, `Nombre Subzona`, `Tipo huella.1`, `Categoría Fibra 2026`, `Categoría Prepago 2026`, `Fibra`, `Movil`, `Prepago`, `Digi Tv`, `Proy …`, `… M-1/M-2/M-3/LY`.
+- **`Base General`**: cartera de distribuidores. Columnas relevantes: `Coordinador`, `Comercial Db5`, `ID`, `Nombre distribuidor`, `Código postal`, `Status Dealer`, `Acceso a Fibra`, `Fecha firma`, `MUNICIPIO`, `Nombre Subzona`, `Tipo huella.1`, `Categoría Fibra 2026`, `Categoría Prepago 2026`, `Fibra`, `Movil`, `Prepago`, `Digi Tv`, `Proy …`, `… M-1/M-2/M-3/LY` y `Recuento`.
+- **`Recuento`** (columna `GE`): bonos activados del mes en curso por dealer. Es el mismo campo que el pivote `Ventas Coord` muestra como "Bonos activados". Se muestra en la ficha en la tarjeta "Bonos activados mes en curso" (debajo de Prepago). En blanco se muestra 0; no hay histórico mensual de bonos en el CDM.
 - **`Portada`**: bloques por servicio con `Proy`, `Obj` y `Cump` (Fibra, Móvil/Pospago, Prepago y TV). La fila de etiquetas va encima de la fila de valores.
 - Filtra por **`Status Dealer`**: solo se cargan los `Activ`; los `Inactiv` se excluyen.
 

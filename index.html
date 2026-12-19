@@ -2,7 +2,7 @@
 <html lang="es" class="h-full">
 <head>
   <meta charset="UTF-8">
-  <meta name="app-version" content="v5.0.9">
+  <meta name="app-version" content="v5.0.10">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>GPV | Consulta Pre-Visita</title>
   
@@ -48,8 +48,8 @@
       #settingsPanel { border-radius: 1rem; }
     }
   </style>
-  <link rel="stylesheet" href="./assets/utilities.css?v=v5.0.9">
-  <link rel="stylesheet" href="./assets/app.css?v=v5.0.9">
+  <link rel="stylesheet" href="./assets/utilities.css?v=v5.0.10">
+  <link rel="stylesheet" href="./assets/app.css?v=v5.0.10">
 </head>
 
 <body class="bg-slate-100 text-slate-800 antialiased font-sans min-h-full flex flex-col selection:bg-brand-yellow selection:text-brand-navy">
@@ -531,6 +531,17 @@
           </div>
         </div>
       </div>
+      <!-- 5. BONOS ACTIVADOS (mes en curso; columna "Recuento" de Base General) -->
+      <div id="cardBonos" class="bg-white rounded-xl border border-slate-200 shadow-xs p-3">
+        <div class="flex items-center gap-1.5 mb-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+          <span class="text-xs font-black text-slate-900">Bonos activados mes en curso</span>
+        </div>
+        <div class="bg-slate-50 p-2 rounded-lg border border-slate-100 text-center">
+          <span class="block text-[9px] text-slate-400 font-bold uppercase">Total del mes</span>
+          <span id="bonos_act" class="text-base font-black text-slate-800">0</span>
+        </div>
+      </div>
     </div>
 
     <!-- Resumen siempre después de las ventas, seguido del botón de WhatsApp. -->
@@ -646,7 +657,7 @@
       </div>
 
       <div class="px-4 py-2 border-t border-slate-200 text-[10px] text-slate-400 flex items-center justify-between">
-        <span>GPV · v5.0.9</span>
+        <span>GPV · v5.0.10</span>
         <span>Sin datos precargados</span>
       </div>
     </div>
@@ -714,6 +725,7 @@
     // APPLICATION STATE
     let CURRENT_DEALERS_MAP = {};
     let CURRENT_PORTADA = null;
+    let CURRENT_BONOS_MODE = 'hidden';
     let activeDealer = null;
     const DEALER_ALIASES = new Map();
     let settingsReturnFocus = null;
@@ -794,7 +806,7 @@
           let meta = {};
           try { meta = JSON.parse(localStorage.getItem(STORAGE_KEY_META) || '{}') || {}; } catch(e) {}
 
-          // Las carteras guardadas antes de la v5.0.9 no estaban filtradas por
+          // Las carteras guardadas antes de la v5.0.10 no estaban filtradas por
           // "Status Dealer" (incluían inactivos). Sin el Excel no se puede saber
           // cuáles eran inactivos: se descartan y se pide cargar el Excel de nuevo.
           if (meta.filterSchema !== 1) {
@@ -839,6 +851,9 @@
             }
             updateStatusUI(Object.keys(CURRENT_DEALERS_MAP).length, meta.lastUpdated || '--', meta.fileName || 'Excel cargado', meta);
             applyStateUI(true);
+            if (meta.hoja === 'Base General' && meta.bonosSchema !== 1) {
+              setTimeout(() => window.showToast('Vuelve a cargar tu Excel para ver los Bonos activados.'), 600);
+            }
             return;
           }
         } catch(e) {
@@ -878,6 +893,11 @@
       const totals = calculatePortfolioTotals(CURRENT_DEALERS_MAP);
       meta = meta || {};
       CURRENT_PORTADA = meta.portada && typeof meta.portada === 'object' ? meta.portada : null;
+      if (meta.bonosSchema === 1) {
+        CURRENT_BONOS_MODE = meta.bonosDisponible === true ? 'data' : 'hidden';
+      } else {
+        CURRENT_BONOS_MODE = meta.hoja === 'Base General' ? 'pending' : 'hidden';
+      }
       renderPortadaSummary(totals);
       const countEl = document.getElementById('dbDealersCount');
       const dateEl = document.getElementById('dbLastUpdated');
@@ -1183,7 +1203,9 @@
           comerciales: result.comerciales,
           hoja: sheetInfo.name,
           portada: portada,
-          filterSchema: 1
+          filterSchema: 1,
+          bonosSchema: 1,
+          bonosDisponible: result.hasBonos
         };
 
         meta.projectionSchema = 2;
@@ -1247,6 +1269,7 @@
       const idxCp       = getColIdx(['codigo postal', 'cp'], 4);
       const idxAccFib   = getColIdx(['acceso a fibra', 'acceso fibra'], 5);
       const idxStatus   = getColIdx(['status dealer', 'estado dealer', 'estado']);
+      const idxBonos    = getColIdx(['recuento', 'bonos activados']);
       const idxFechaF   = getColIdx(['fecha firma', 'alta'], 6);
       const idxMun      = getColIdx(['municipio'], 8);
       const idxSubzona  = getColIdx(['nombre subzona', 'subzona'], 10);
@@ -1335,6 +1358,7 @@
         out[rawId] = {
           id: rawId,
           st: rawStatus,
+          bonos: idxBonos !== -1 ? (getInt(row, idxBonos) ?? 0) : null,
           n: idxName !== -1 && row[idxName] ? String(row[idxName]).trim() : `Dealer ${rawId}`,
           cp: idxCp !== -1 && String(row[idxCp] ?? '').trim() ? String(row[idxCp]).trim().padStart(5, '0') : 's/d',
           z: idxSubzona !== -1 && String(row[idxSubzona] ?? '').trim() ? String(row[idxSubzona]).trim() : 's/d',
@@ -1383,7 +1407,8 @@
         dealers: out,
         comercial: comercialesSet.size === 1 ? Array.from(comercialesSet)[0] : '',
         coordinador: coordinador,
-        comerciales: Array.from(comercialesSet).sort()
+        comerciales: Array.from(comercialesSet).sort(),
+        hasBonos: idxBonos !== -1
       };
     }
 
@@ -1543,8 +1568,8 @@
       const container = document.getElementById('dealerSales');
       if (!container) return;
       const order = hasFibra
-        ? ['cardFibra', 'cardMovil', 'cardPrepago', 'cardTv']
-        : ['cardPrepago', 'cardMovil', 'cardFibra', 'cardTv'];
+        ? ['cardFibra', 'cardMovil', 'cardPrepago', 'cardBonos', 'cardTv']
+        : ['cardPrepago', 'cardBonos', 'cardMovil', 'cardFibra', 'cardTv'];
       order.forEach(id => {
         const card = document.getElementById(id);
         if (card) container.appendChild(card);
@@ -1645,6 +1670,16 @@
       setTxt('tv_act', d.tv.act);
       setTxt('tv_proy', d.tv.proy);
       setTxt('tv_ly', d.tv.ly);
+
+      // 5. Bonos activados del mes en curso (columna "Recuento" de Base General)
+      const bonosCard = document.getElementById('cardBonos');
+      const bonosVal = document.getElementById('bonos_act');
+      if (bonosCard) bonosCard.classList.toggle('hidden', CURRENT_BONOS_MODE === 'hidden');
+      if (bonosVal) {
+        bonosVal.textContent = CURRENT_BONOS_MODE === 'data'
+          ? formatMetric(typeof d.bonos === 'number' && Number.isFinite(d.bonos) ? d.bonos : 0)
+          : '—';
+      }
 
 
       // Toggle views
