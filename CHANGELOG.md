@@ -2,6 +2,11 @@
 
 Todas las versiones relevantes de la app. La versión activa se declara en `sw.js` (`VERSION`) y en `<meta name="app-version">` de `index.html`.
 
+## v5.0.7 — 2026-12-19
+
+- **Proyecciones redondeadas**: los valores `Proy` (Fibra, TV, Pospago y Prepago) se redondean al entero más cercano al leer el Excel y también al mostrarlos, por lo que desaparecen los decimales/con coma en la ficha, en el resumen de WhatsApp y en carteras ya guardadas.
+- Versión `v5.0.7` en `sw.js`, `index.html`, `assets/app.css` y `LEEME.txt`.
+
 ## v5.0.6 — 2026-12-19
 
 - **Ficha del distribuidor**: Fibra Smart y TV se muestran **siempre**, aunque el dealer no tenga acceso a Fibra ni ventas de TV (puede haber vendido en el pasado y el dato interesa). Se elimina la vista compacta "Sin acceso comercial a Fibra".

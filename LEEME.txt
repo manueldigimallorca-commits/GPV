@@ -1,5 +1,5 @@
 ============================================================
-  GPV · Visor Tactico  (v5.0.6)
+  GPV · Visor Tactico  (v5.0.7)
 ============================================================
 
 Que es
@@ -121,6 +121,8 @@ Formatos de Excel admitidos:
 
 Actualizaciones
 ---------------
+v5.0.7: las proyecciones (PROY) se redondean al entero mas cercano.
+
 v5.0.6: en la ficha del distribuidor se muestran siempre Fibra
 y TV, aunque no tenga acceso a Fibra. Se oculta la Comparativa
 de ventas.
