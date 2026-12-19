@@ -2,7 +2,7 @@
 <html lang="es" class="h-full">
 <head>
   <meta charset="UTF-8">
-  <meta name="app-version" content="v5.0.3">
+  <meta name="app-version" content="v5.0.4">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>GPV | Consulta Pre-Visita</title>
   
@@ -48,8 +48,8 @@
       #settingsPanel { border-radius: 1rem; }
     }
   </style>
-  <link rel="stylesheet" href="./assets/utilities.css?v=v5.0.3">
-  <link rel="stylesheet" href="./assets/app.css?v=v5.0.3">
+  <link rel="stylesheet" href="./assets/utilities.css?v=v5.0.4">
+  <link rel="stylesheet" href="./assets/app.css?v=v5.0.4">
 </head>
 
 <body class="bg-slate-100 text-slate-800 antialiased font-sans min-h-full flex flex-col selection:bg-brand-yellow selection:text-brand-navy">
@@ -199,10 +199,10 @@
           <span id="totalsSource">CDM · Portada</span>
         </div>
         <dl class="totals-grid">
-          <div class="total-product total-fibra"><dt>Fibra</dt><dd><strong id="totalFibraAct">s/d</strong><span class="total-goal"><span class="goal-label">% objetivo</span><span id="goalFibraPercent" class="goal-percentage"></span></span></dd></div>
-          <div class="total-product total-tv"><dt>TV</dt><dd><strong id="totalTvAct">s/d</strong><span class="total-goal"><span class="goal-label">% objetivo</span><span id="goalTvPercent" class="goal-percentage"></span></span></dd></div>
-          <div class="total-product total-pospago"><dt>Pospago</dt><dd><strong id="totalPospagoAct">s/d</strong><span class="total-goal"><span class="goal-label">% objetivo</span><span id="goalPospagoPercent" class="goal-percentage"></span></span></dd></div>
-          <div class="total-product total-prepago"><dt>Prepago</dt><dd><strong id="totalPrepagoAct">s/d</strong><span class="total-goal"><span class="goal-label">% objetivo</span><span id="goalPrepagoPercent" class="goal-percentage"></span></span></dd></div>
+          <div class="total-product total-fibra"><dt>Fibra</dt><dd><strong id="totalFibraAct">s/d</strong><span class="total-goal"><span class="goal-label">% objetivo</span><span id="goalFibraPercent" class="goal-percentage"></span><span class="goal-target"><span>Objetivo</span> <strong id="goalFibraTarget">—</strong></span></span></dd></div>
+          <div class="total-product total-tv"><dt>TV</dt><dd><strong id="totalTvAct">s/d</strong><span class="total-goal"><span class="goal-label">% objetivo</span><span id="goalTvPercent" class="goal-percentage"></span><span class="goal-target"><span>Objetivo</span> <strong id="goalTvTarget">—</strong></span></span></dd></div>
+          <div class="total-product total-pospago"><dt>Pospago</dt><dd><strong id="totalPospagoAct">s/d</strong><span class="total-goal"><span class="goal-label">% objetivo</span><span id="goalPospagoPercent" class="goal-percentage"></span><span class="goal-target"><span>Objetivo</span> <strong id="goalPospagoTarget">—</strong></span></span></dd></div>
+          <div class="total-product total-prepago"><dt>Prepago</dt><dd><strong id="totalPrepagoAct">s/d</strong><span class="total-goal"><span class="goal-label">% objetivo</span><span id="goalPrepagoPercent" class="goal-percentage"></span><span class="goal-target"><span>Objetivo</span> <strong id="goalPrepagoTarget">—</strong></span></span></dd></div>
         </dl>
       </section>
       <div id="dbLastUpdated" class="text-[10px] text-slate-500 font-medium">Base inicial cargada</div>
@@ -651,7 +651,7 @@
       </div>
 
       <div class="px-4 py-2 border-t border-slate-200 text-[10px] text-slate-400 flex items-center justify-between">
-        <span>GPV · v5.0.3</span>
+        <span>GPV · v5.0.4</span>
         <span>Sin datos precargados</span>
       </div>
     </div>
@@ -724,10 +724,10 @@
     let settingsReturnFocus = null;
     let goalsReturnFocus = null;
     const GOAL_PRODUCTS = [
-      { key: 'fib', label: 'Fibra', output: 'goalFibraPercent', total: 'totalFibraAct', obj: 'goalFibraObj', proy: 'goalFibraProy', pct: 'goalFibraPct' },
-      { key: 'tv', label: 'TV', output: 'goalTvPercent', total: 'totalTvAct', obj: 'goalTvObj', proy: 'goalTvProy', pct: 'goalTvPct' },
-      { key: 'mov', label: 'Pospago', output: 'goalPospagoPercent', total: 'totalPospagoAct', obj: 'goalPospagoObj', proy: 'goalPospagoProy', pct: 'goalPospagoPct' },
-      { key: 'p', label: 'Prepago', output: 'goalPrepagoPercent', total: 'totalPrepagoAct', obj: 'goalPrepagoObj', proy: 'goalPrepagoProy', pct: 'goalPrepagoPct' }
+      { key: 'fib', label: 'Fibra', output: 'goalFibraPercent', total: 'totalFibraAct', obj: 'goalFibraObj', proy: 'goalFibraProy', pct: 'goalFibraPct', target: 'goalFibraTarget' },
+      { key: 'tv', label: 'TV', output: 'goalTvPercent', total: 'totalTvAct', obj: 'goalTvObj', proy: 'goalTvProy', pct: 'goalTvPct', target: 'goalTvTarget' },
+      { key: 'mov', label: 'Pospago', output: 'goalPospagoPercent', total: 'totalPospagoAct', obj: 'goalPospagoObj', proy: 'goalPospagoProy', pct: 'goalPospagoPct', target: 'goalPospagoTarget' },
+      { key: 'p', label: 'Prepago', output: 'goalPrepagoPercent', total: 'totalPrepagoAct', obj: 'goalPrepagoObj', proy: 'goalPrepagoProy', pct: 'goalPrepagoPct', target: 'goalPrepagoTarget' }
     ];
 
     const MONTHS_ES = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
@@ -922,22 +922,19 @@
       const button = document.getElementById('editGoalsBtn');
       if (button) button.textContent = 'Ver objetivos';
       const source = document.getElementById('totalsSource');
-      if (source) source.textContent = CURRENT_PORTADA ? 'CDM · Portada' : 'Acumulado del Excel · ACT';
+      if (source) source.textContent = CURRENT_PORTADA ? 'CDM · Base General + Portada' : 'Acumulado del Excel · ACT';
 
-      for (const { key, label, output, total } of GOAL_PRODUCTS) {
+      for (const { key, label, output, total, target } of GOAL_PRODUCTS) {
         const entry = CURRENT_PORTADA && CURRENT_PORTADA[key];
         const totalEl = document.getElementById(total);
         const pctEl = document.getElementById(output);
+        const targetEl = document.getElementById(target);
 
-        // Cifra principal: Proy de Portada. Si el Excel no trae Portada, suma de ACT.
-        let mainValue = null;
-        if (CURRENT_PORTADA) {
-          if (entry && typeof entry.proy === 'number' && Number.isFinite(entry.proy)) mainValue = entry.proy;
-        } else if (typeof totals[key] === 'number') {
-          mainValue = totals[key];
-        }
+        // Cifra principal: ventas actuales (suma de ACT de la cartera activa de Base General).
+        const mainValue = typeof totals[key] === 'number' ? totals[key] : null;
         if (totalEl) totalEl.textContent = mainValue == null ? 's/d' : formatWhole(mainValue);
 
+        // % objetivo: Cump de Portada, calculado sobre la proyección (no sobre el ACT).
         const ratio = entry ? portadaPercent(entry) : null;
         if (pctEl) {
           if (ratio == null) {
@@ -954,6 +951,14 @@
             pctEl.dataset.wide = percentage >= 1000 ? 'true' : 'false';
             pctEl.setAttribute('aria-label', `Objetivo de ${label}: ${text} de cumplimiento según la proyección`);
           }
+        }
+
+        // Objetivo numérico a alcanzar (Obj de Portada), debajo del %.
+        if (targetEl) {
+          const wrap = targetEl.closest('.goal-target');
+          const hasTarget = !!(entry && typeof entry.obj === 'number' && Number.isFinite(entry.obj));
+          if (wrap) wrap.classList.toggle('hidden', !hasTarget);
+          if (hasTarget) targetEl.textContent = formatWhole(entry.obj);
         }
       }
     }
@@ -1231,6 +1236,7 @@
       const idxName     = getColIdx(['nombre distribuidor', 'distribuidor'], 3);
       const idxCp       = getColIdx(['codigo postal', 'cp'], 4);
       const idxAccFib   = getColIdx(['acceso a fibra', 'acceso fibra'], 5);
+      const idxStatus   = getColIdx(['status dealer', 'estado dealer', 'estado']);
       const idxFechaF   = getColIdx(['fecha firma', 'alta'], 6);
       const idxMun      = getColIdx(['municipio'], 8);
       const idxSubzona  = getColIdx(['nombre subzona', 'subzona'], 10);
@@ -1296,6 +1302,15 @@
 
         const rawId = idxId !== -1 ? String(row[idxId] || '').trim() : '';
         if (!rawId || isNaN(Number(rawId))) continue;
+
+        // Solo distribuidores activos ("Status Dealer": Activ / Inactiv).
+        // Si el Excel no trae esa columna (modelos antiguos), se cargan todos.
+        if (idxStatus !== -1) {
+          const rawStatus = row[idxStatus] == null ? '' : String(row[idxStatus]).trim();
+          const normStatus = rawStatus.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+          if (normStatus && !normStatus.startsWith('activ')) continue;
+        }
+
         if (Object.prototype.hasOwnProperty.call(out, rawId)) {
           throw new Error(`ID duplicado ${rawId} en la fila ${i + 1}. Revisa el Excel.`);
         }

@@ -1,4 +1,4 @@
-/* gpv-style:v5.0.3 */
+/* gpv-style:v5.0.4 */
 /* GPV: una libreta de campo, no un panel de administración. */
 @font-face {
   font-family: 'Public Sans';
@@ -8,7 +8,7 @@
   font-display: swap;
 }
 :root {
-  --gpv-style-version: 'v5.0.3';
+  --gpv-style-version: 'v5.0.4';
   color-scheme: light;
   --ink: #001e4d;
   --blue: #0057b8;
@@ -86,7 +86,7 @@ input:focus-visible, textarea:focus-visible { outline-offset: 2px; }
 .totals-heading h3 { color: var(--blue); font-size: 13px; font-weight: 650; }
 .totals-heading > span { color: var(--muted); font-size: 11px; }
 .totals-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 20px 0; margin: 0; }
-.total-product { min-width: 0; padding: 0 20px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 10px; row-gap: 6px; align-content: start; }
+.total-product { min-width: 0; padding: 0 20px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 10px; row-gap: 3px; align-content: start; }
 .total-product + .total-product { border-left: 1px solid #e0e8f2; }
 .total-product dt { grid-column: 1; grid-row: 1; display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 12px; }
 .total-product dt::before { content: ''; width: 7px; height: 7px; border-radius: 50%; flex: none; background: var(--product-color); }
@@ -95,14 +95,16 @@ input:focus-visible, textarea:focus-visible { outline-offset: 2px; }
 .total-pospago { --product-color: #0057b8; }
 .total-prepago { --product-color: #d48a00; }
 .total-product dd { display: contents; }
-#portfolioTotals strong { grid-column: 1; grid-row: 2; display: block; color: var(--ink); font-size: clamp(24px, 3vw, 32px); line-height: 1.15; font-weight: 700; letter-spacing: -.035em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.total-goal { grid-column: 2; grid-row: 1 / 3; display: grid; grid-template-rows: auto 1fr; gap: 6px; min-width: 0; }
-.goal-label { font-size: 12px; line-height: 1.5; color: var(--muted); }
-.goal-percentage { color: var(--muted); font-size: clamp(22px, 2.7vw, 29px); line-height: 1.2; font-weight: 650; letter-spacing: -.035em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.total-product > dd > strong { grid-column: 1; grid-row: 2; display: block; color: var(--ink); font-size: clamp(24px, 3vw, 32px); line-height: 1.15; font-weight: 700; letter-spacing: -.035em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.total-goal { display: contents; }
+.goal-label { grid-column: 2; grid-row: 1; font-size: 12px; line-height: 1.5; color: var(--muted); }
+.goal-percentage { grid-column: 2; grid-row: 2; align-self: center; color: var(--muted); font-size: clamp(22px, 2.7vw, 29px); line-height: 1.2; font-weight: 650; letter-spacing: -.035em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .goal-percentage[data-level='low'] { color: #0057b8; }
 .goal-percentage[data-level='medium'] { color: #087f8c; }
 .goal-percentage[data-level='high'] { color: #087f5b; }
 .goal-percentage[data-wide='true'] { font-size: 16px; white-space: normal; overflow-wrap: anywhere; }
+.goal-target { grid-column: 2; grid-row: 3; font-size: 11px; line-height: 1.45; color: var(--muted); font-variant-numeric: tabular-nums; }
+.goal-target strong { color: var(--ink); font-weight: 700; }
 #dbLastUpdated { margin-top: 10px; font-size: 11px; line-height: 1.6; overflow-wrap: anywhere; }
 #portfolioStatus > .portfolio-heading { gap: 16px; }
 #portfolioStatus button { white-space: nowrap; }
@@ -240,17 +242,20 @@ input:focus-visible, textarea:focus-visible { outline-offset: 2px; }
 @media (max-width: 759px) {
   .totals-heading { padding: 14px 16px; }
   .totals-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0; }
-  .total-product { padding: 16px; }
+  .total-product { padding: 14px 12px; column-gap: 6px; }
   .total-product:nth-child(3) { border-left: 0; }
   .total-product:nth-child(n+3) { border-top: 1px solid #e0e8f2; }
-  #portfolioTotals strong { font-size: 28px; }
-  .goal-percentage { font-size: 22px; }
+  .total-product > dd > strong { font-size: 24px; }
+  .goal-label { font-size: 11px; }
+  .goal-percentage { font-size: 18px; }
+  .goal-target { font-size: 10px; }
 }
 @media (max-width: 359px) {
-  .total-product { padding: 14px 12px; column-gap: 6px; }
-  .goal-label { font-size: 11px; }
-  .goal-percentage { font-size: 17px; }
-  #portfolioTotals strong { font-size: 25px; }
+  .total-product { padding: 13px 10px; column-gap: 5px; }
+  .goal-label { font-size: 10px; }
+  .goal-percentage { font-size: 16px; }
+  .goal-target { font-size: 9.5px; }
+  .total-product > dd > strong { font-size: 22px; }
   .goals-dialog-heading { padding-inline: 16px; }
   .goals-body { padding-inline: 16px; }
   .goals-row { padding: 10px 10px; gap: 4px; }

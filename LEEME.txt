@@ -1,5 +1,5 @@
 ============================================================
-  GPV · Visor Tactico  (v5.0.3)
+  GPV · Visor Tactico  (v5.0.4)
 ============================================================
 
 Que es
@@ -115,6 +115,10 @@ pertenece a otro comercial antes de sustituir la cartera.
 
 Actualizaciones
 ---------------
+v5.0.4: solo se cargan los distribuidores activos (Status Dealer).
+Ventas actuales = ACT de la cartera activa; % objetivo = Cump de
+Portada (proyeccion) y debajo el objetivo numerico (Obj de Portada).
+
 v5.0.3: en la portada se quita la palabra Movil: ahora dice
 "Selecciona el archivo CDM de tu cartera".
 

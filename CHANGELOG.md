@@ -2,6 +2,15 @@
 
 Todas las versiones relevantes de la app. La versión activa se declara en `sw.js` (`VERSION`) y en `<meta name="app-version">` de `index.html`.
 
+## v5.0.4 — 2026-12-19
+
+- **Solo distribuidores activos**: el lector filtra por la columna `Status Dealer` (`Activ` / `Inactiv`). Con el CDM de diciembre carga **118 activos** (antes 180), coincidiendo con "Número dealers" de `Portada`. Si el Excel no trae la columna, carga todas las filas.
+- **Ventas actuales**: la cifra principal de cada producto vuelve a ser el **ACT** (suma de la cartera activa de `Base General`). Con el CDM de diciembre: Fibra 22 · TV 0 · Pospago 38 · Prepago 635.
+- **% objetivo**: se mantiene el `Cump` de `Portada` (porcentaje sobre la proyección).
+- **Objetivo numérico**: debajo del % se muestra el objetivo a alcanzar (`Obj` de `Portada`): Fibra 35 · TV 9 · Pospago 96 · Prepago 1232.
+- Ajuste de la rejilla de portada para que los valores y el objetivo no se corten en móviles estrechos.
+- Versión `v5.0.4` en `sw.js`, `index.html`, `assets/app.css` y `LEEME.txt`.
+
 ## v5.0.3 — 2026-12-19
 
 - Texto de portada: se elimina "Móvil" → *"Selecciona el archivo CDM de tu cartera…"*.

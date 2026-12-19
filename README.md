@@ -21,16 +21,17 @@ Aplicación web (PWA) para consultar la cartera de distribuidores antes de una v
 
 ### Portada desde la hoja `Portada` del CDM
 
-- Las tarjetas de **Ventas actuales** muestran, por producto, la cifra `Proy` de la hoja `Portada` y a su lado el **% del objetivo calculado sobre la proyección** (`Cump`).
+- Las tarjetas de **Ventas actuales** muestran, por producto, las ventas **ACT** de la cartera activa (`Base General`). A su lado, el **% objetivo** es el `Cump` de la hoja `Portada` (calculado sobre la proyección, no sobre el ACT) y debajo aparece el **objetivo numérico** a alcanzar (`Obj` de `Portada`).
 - El enlace **Ver objetivos** abre una tabla de solo lectura con objetivo, proyección y % de cada servicio (Fibra, TV, Pospago y Prepago). Los objetivos ya no se editan a mano: vienen del CDM.
 - La hoja se localiza por su nombre (`Portada`) y cada valor por su etiqueta (`Proy Fibra`, `Obj fibra`, `Cump fibra`, etc.), no por celdas fijas.
 - Si el Excel no trae hoja `Portada` (modelos antiguos), la portada muestra la suma de `ACT` como antes y "Ver objetivos" avisa de que no hay objetivos.
 
 ### Datos de cartera
 
+- Solo se cargan los distribuidores **activos**: se filtra por la columna **`Status Dealer`** (se incluyen los que empiezan por `Activ`; se excluyen los `Inactiv`). Si el Excel no trae esa columna, se cargan todos.
 - La cartera se lee de la hoja **`Base General`** (se busca por nombre; si no existe, se detecta una hoja con `ID` y `Nombre distribuidor`).
 - Mapeo de columnas por cabecera, no por posición fija.
-- Compatible con el CDM de diciembre: 180 distribuidores y 202 columnas.
+- Compatible con el CDM de diciembre: **118 distribuidores activos** (de 180 filas) y 202 columnas.
 
 ### Identificador aislado (no mezclar con la app antigua)
 
