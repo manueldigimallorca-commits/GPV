@@ -1,5 +1,5 @@
 ============================================================
-  GPV · Visor Tactico  (v5.0.10)
+  GPV · Visor Tactico  (v5.0.11)
 ============================================================
 
 Que es
@@ -121,6 +121,10 @@ Formatos de Excel admitidos:
 
 Actualizaciones
 ---------------
+v5.0.11: en Evolucion de ventas, los ceros se muestran en rojo solo
+cuando el producto tiene actividad en otro periodo; si el producto no
+tiene actividad, los ceros se ven en gris.
+
 v5.0.10: nueva tarjeta "Bonos activados mes en curso" en la ficha, justo
 debajo de Prepago. Se lee de la columna Recuento (GE) de Base General.
 

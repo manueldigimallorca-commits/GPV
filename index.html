@@ -2,7 +2,7 @@
 <html lang="es" class="h-full">
 <head>
   <meta charset="UTF-8">
-  <meta name="app-version" content="v5.0.10">
+  <meta name="app-version" content="v5.0.11">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>GPV | Consulta Pre-Visita</title>
   
@@ -48,8 +48,8 @@
       #settingsPanel { border-radius: 1rem; }
     }
   </style>
-  <link rel="stylesheet" href="./assets/utilities.css?v=v5.0.10">
-  <link rel="stylesheet" href="./assets/app.css?v=v5.0.10">
+  <link rel="stylesheet" href="./assets/utilities.css?v=v5.0.11">
+  <link rel="stylesheet" href="./assets/app.css?v=v5.0.11">
 </head>
 
 <body class="bg-slate-100 text-slate-800 antialiased font-sans min-h-full flex flex-col selection:bg-brand-yellow selection:text-brand-navy">
@@ -657,7 +657,7 @@
       </div>
 
       <div class="px-4 py-2 border-t border-slate-200 text-[10px] text-slate-400 flex items-center justify-between">
-        <span>GPV · v5.0.10</span>
+        <span>GPV · v5.0.11</span>
         <span>Sin datos precargados</span>
       </div>
     </div>
@@ -806,7 +806,7 @@
           let meta = {};
           try { meta = JSON.parse(localStorage.getItem(STORAGE_KEY_META) || '{}') || {}; } catch(e) {}
 
-          // Las carteras guardadas antes de la v5.0.10 no estaban filtradas por
+          // Las carteras guardadas antes de la v5.0.11 no estaban filtradas por
           // "Status Dealer" (incluían inactivos). Sin el Excel no se puede saber
           // cuáles eran inactivos: se descartan y se pide cargar el Excel de nuevo.
           if (meta.filterSchema !== 1) {
@@ -1576,6 +1576,29 @@
       });
     }
 
+    // Estilo de los ceros en "Evolución de ventas":
+    // - rojo si el producto tiene actividad en algún periodo (ACT/M-1/M-2/M-3/LY > 0)
+    // - gris si el producto no tiene actividad (todo 0)
+    function applyZeroStyles(d) {
+      const groups = [
+        { key: 'fib', ids: ['fib_act', 'fib_proy', 'fib_m1', 'fib_m2', 'fib_m3', 'fib_ly'] },
+        { key: 'mov', ids: ['mov_act', 'mov_proy', 'mov_m1', 'mov_m2', 'mov_m3', 'mov_ly'] },
+        { key: 'p', ids: ['pre_act', 'pre_proy', 'pre_m1', 'pre_m2', 'pre_m3', 'pre_ly'] },
+        { key: 'tv', ids: ['tv_act', 'tv_proy', 'tv_m1', 'tv_m2', 'tv_m3', 'tv_ly'] }
+      ];
+      for (const { key, ids } of groups) {
+        const metrics = d[key] || {};
+        const hasActivity = ['act', 'm1', 'm2', 'm3', 'ly'].some(p => typeof metrics[p] === 'number' && metrics[p] > 0);
+        for (const id of ids) {
+          const el = document.getElementById(id);
+          if (!el) continue;
+          const isZero = el.textContent.trim() === '0';
+          el.classList.toggle('zero-alert', isZero && hasActivity);
+          el.classList.toggle('zero-muted', isZero && !hasActivity);
+        }
+      }
+    }
+
     function renderDealerCard(d) {
       activeDealer = d;
       saveToRecents(d);
@@ -1681,6 +1704,8 @@
           : '—';
       }
 
+      // Colores de los ceros (rojo si hay actividad en el producto; gris si no).
+      applyZeroStyles(d);
 
       // Toggle views
       document.getElementById('homeView').classList.add('hidden');

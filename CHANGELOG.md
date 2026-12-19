@@ -2,6 +2,14 @@
 
 Todas las versiones relevantes de la app. La versión activa se declara en `sw.js` (`VERSION`) y en `<meta name="app-version">` de `index.html`.
 
+## v5.0.11 — 2026-12-19
+
+- **Ceros con color en "Evolución de ventas"** (opción A):
+  - **Rojo** (`#b42318`) cuando el valor es 0 y el producto tiene actividad en algún periodo (`ACT`, `M-1`, `M-2`, `M-3` o `LY` > 0); es una señal real (p. ej. caída a cero).
+  - **Gris** cuando el valor es 0 y el producto no tiene actividad en ningún periodo (todo 0), para no llenar la ficha de rojo.
+  - Los valores > 0 y `s/d` se mantienen como antes.
+- Versión `v5.0.11` en `sw.js`, `index.html`, `assets/app.css` y `LEEME.txt`.
+
 ## v5.0.10 — 2026-12-19
 
 - **Nueva tarjeta "Bonos activados mes en curso"** en "Evolución de ventas", justo debajo de Prepago:

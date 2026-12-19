@@ -1,4 +1,4 @@
-/* gpv-style:v5.0.10 */
+/* gpv-style:v5.0.11 */
 /* GPV: una libreta de campo, no un panel de administración. */
 @font-face {
   font-family: 'Public Sans';
@@ -8,7 +8,7 @@
   font-display: swap;
 }
 :root {
-  --gpv-style-version: 'v5.0.10';
+  --gpv-style-version: 'v5.0.11';
   color-scheme: light;
   --ink: #001e4d;
   --blue: #0057b8;
@@ -163,6 +163,11 @@ input:focus-visible, textarea:focus-visible { outline-offset: 2px; }
 #dealerSales .grid > .history-m3 { background: #e4f2e9; }
 #dealerSales .grid > .yearly-cell { background: #fbe9df; }
 #dealerSales .grid > .yearly-cell > span:first-child { color: #734b35; }
+/* Ceros: rojo solo si el producto tiene actividad en algún periodo; gris si no hay actividad. */
+#dealerSales .grid > div > span.zero-alert,
+#dealerSales .grid > .projection-cell > span.zero-alert { color: #b42318; font-weight: 700; }
+#dealerSales .grid > div > span.zero-muted,
+#dealerSales .grid > .projection-cell > span.zero-muted { color: var(--muted); font-weight: 600; }
 .trend-help { font-size: 12px; color: var(--muted); padding: 0 2px; }
 .trend-help summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; color: var(--blue); }
 .trend-help summary::before { content: '+'; font-size: 18px; }
