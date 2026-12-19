@@ -112,6 +112,12 @@ El almacenamiento es por dispositivo, asi que no se pisan.
 Si se comparte un movil, la app avisa cuando el Excel cargado
 pertenece a otro comercial antes de sustituir la cartera.
 
+Formatos de Excel admitidos:
+- CDM nuevo (hojas Base General y Portada): filtra solo los dealers
+  activos (Status Dealer) y muestra % objetivo y objetivo numerico.
+- CDM antiguo (una sola hoja CDM Movil): carga todos los dealers del
+  archivo y no muestra objetivos (no tiene hoja Portada).
+
 
 Actualizaciones
 ---------------

@@ -67,10 +67,26 @@ La app admite búsqueda por **ID, nombre, código postal o rótulo**, con teclad
 
 El Excel **no se guarda en el repositorio** (ver `.gitignore`: `datos/`, `*.xlsx`, `*.xls`, `*.csv`). Se usa únicamente en local para pruebas y desarrollo.
 
-Hojas que utiliza la app:
+La app acepta los **dos formatos de CDM** que hay en circulación, sin cambiar nada:
 
-- **`Base General`**: cartera de distribuidores. Columnas relevantes: `Coordinador`, `Comercial Db5`, `ID`, `Nombre distribuidor`, `Código postal`, `Acceso a Fibra`, `Fecha firma`, `MUNICIPIO`, `Nombre Subzona`, `Tipo huella.1`, `Categoría Fibra 2026`, `Categoría Prepago 2026`, `Fibra`, `Movil`, `Prepago`, `Digi Tv`, `Proy …`, `… M-1/M-2/M-3/LY`.
+### Formato nuevo (CDM con varias hojas)
+
+- **`Base General`**: cartera de distribuidores. Columnas relevantes: `Coordinador`, `Comercial Db5`, `ID`, `Nombre distribuidor`, `Código postal`, `Status Dealer`, `Acceso a Fibra`, `Fecha firma`, `MUNICIPIO`, `Nombre Subzona`, `Tipo huella.1`, `Categoría Fibra 2026`, `Categoría Prepago 2026`, `Fibra`, `Movil`, `Prepago`, `Digi Tv`, `Proy …`, `… M-1/M-2/M-3/LY`.
 - **`Portada`**: bloques por servicio con `Proy`, `Obj` y `Cump` (Fibra, Móvil/Pospago, Prepago y TV). La fila de etiquetas va encima de la fila de valores.
+- Filtra por **`Status Dealer`**: solo se cargan los `Activ`; los `Inactiv` se excluyen.
+
+### Formato antiguo (una sola hoja `CDM Movil`, 40 columnas)
+
+- Carga todos los distribuidores del archivo (ese formato no trae columna de estado, por lo que no se puede filtrar activos/inactivos).
+- No trae hoja `Portada`: la portada muestra solo las ventas actuales (ACT) y "Ver objetivos" avisa de que no hay objetivos.
+- El comercial se identifica igualmente por la columna `Comercial Db5`.
+
+### Varios comerciales
+
+- Cada comercial carga **su propio Excel** en su móvil/navegador. El mismo enlace y QR sirven para todos; los datos quedan guardados solo en cada dispositivo.
+- La app lee `Comercial Db5` y `Coordinador` y muestra el nombre del comercial en la cabecera de la cartera.
+- Si en un mismo dispositivo se carga el Excel de otro comercial, avisa antes de sustituir la cartera.
+- Probado con: **Manuel Coso** (CDM Dic, formato nuevo: 118 activos + Portada) e **Ihos Moreno** (CDM Nov, formato antiguo: 108 dealers, sin Portada).
 
 El lector (SheetJS) se ejecuta íntegramente en el navegador; el archivo no se envía a ningún servidor.
 
