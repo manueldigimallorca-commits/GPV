@@ -6,6 +6,15 @@ Aplicación web (PWA) para consultar la cartera de distribuidores antes de una v
 
 > La app **no incluye ningún Excel ni cartera precargada**. Cada comercial carga su propio CDM desde la pantalla de inicio.
 
+## Acceso rápido (QR)
+
+![QR de Cartera GPV](qr-cartera-gpv.png)
+
+- **Enlace fijo:** https://manueldigimallorca-commits.github.io/CarteraGPV-v5/
+- **Archivos del QR:** [`qr-cartera-gpv.png`](qr-cartera-gpv.png) (para enviar) y [`qr-cartera-gpv.svg`](qr-cartera-gpv.svg) (vectorial, para imprimir).
+- El QR apunta siempre a la URL de GitHub Pages. Aunque se actualicen versiones de la app, **el QR no cambia y sigue siendo válido**.
+- También se puede compartir el QR desde la URL pública: https://manueldigimallorca-commits.github.io/CarteraGPV-v5/qr-cartera-gpv.png
+
 ---
 
 ## Novedades de la v5
