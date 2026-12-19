@@ -2,7 +2,7 @@
 <html lang="es" class="h-full">
 <head>
   <meta charset="UTF-8">
-  <meta name="app-version" content="v5.0.8">
+  <meta name="app-version" content="v5.0.9">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>GPV | Consulta Pre-Visita</title>
   
@@ -48,8 +48,8 @@
       #settingsPanel { border-radius: 1rem; }
     }
   </style>
-  <link rel="stylesheet" href="./assets/utilities.css?v=v5.0.8">
-  <link rel="stylesheet" href="./assets/app.css?v=v5.0.8">
+  <link rel="stylesheet" href="./assets/utilities.css?v=v5.0.9">
+  <link rel="stylesheet" href="./assets/app.css?v=v5.0.9">
 </head>
 
 <body class="bg-slate-100 text-slate-800 antialiased font-sans min-h-full flex flex-col selection:bg-brand-yellow selection:text-brand-navy">
@@ -429,7 +429,6 @@
             <span class="w-2.5 h-2.5 rounded-full bg-violet-600"></span>
             <span class="text-xs font-black text-slate-900">TV</span>
           </div>
-          <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-violet-50 text-violet-800">Servicio TV</span>
         </div>
         <div class="grid grid-cols-6 gap-1 text-center bg-slate-50 p-2 rounded-lg border border-slate-100">
           <div class="actual-cell">
@@ -647,7 +646,7 @@
       </div>
 
       <div class="px-4 py-2 border-t border-slate-200 text-[10px] text-slate-400 flex items-center justify-between">
-        <span>GPV · v5.0.8</span>
+        <span>GPV · v5.0.9</span>
         <span>Sin datos precargados</span>
       </div>
     </div>
@@ -795,7 +794,7 @@
           let meta = {};
           try { meta = JSON.parse(localStorage.getItem(STORAGE_KEY_META) || '{}') || {}; } catch(e) {}
 
-          // Las carteras guardadas antes de la v5.0.8 no estaban filtradas por
+          // Las carteras guardadas antes de la v5.0.9 no estaban filtradas por
           // "Status Dealer" (incluían inactivos). Sin el Excel no se puede saber
           // cuáles eran inactivos: se descartan y se pide cargar el Excel de nuevo.
           if (meta.filterSchema !== 1) {

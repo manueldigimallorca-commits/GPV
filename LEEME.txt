@@ -1,5 +1,5 @@
 ============================================================
-  GPV · Visor Tactico  (v5.0.8)
+  GPV · Visor Tactico  (v5.0.9)
 ============================================================
 
 Que es
@@ -121,6 +121,8 @@ Formatos de Excel admitidos:
 
 Actualizaciones
 ---------------
+v5.0.9: se quita la etiqueta "Servicio TV" de la tarjeta TV.
+
 v5.0.8: "Fibra Smart" pasa a llamarse "Fibra". El orden de las tarjetas
 de evolucion de ventas depende de Acceso a Fibra:
   - Con Fibra habilitada: Fibra, Movil pospago, Prepago, TV.

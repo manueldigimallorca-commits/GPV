@@ -2,6 +2,11 @@
 
 Todas las versiones relevantes de la app. La versión activa se declara en `sw.js` (`VERSION`) y en `<meta name="app-version">` de `index.html`.
 
+## v5.0.9 — 2026-12-19
+
+- Se quita la etiqueta **"Servicio TV"** de la tarjeta de TV en "Evolución de ventas".
+- Versión `v5.0.9` en `sw.js`, `index.html`, `assets/app.css` y `LEEME.txt`.
+
 ## v5.0.8 — 2026-12-19
 
 - **"Fibra Smart" → "Fibra"** en la ficha del distribuidor y en el resumen de WhatsApp.
