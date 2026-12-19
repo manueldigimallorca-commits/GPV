@@ -3,7 +3,7 @@
  * Cache-first evita esperas de red y mezclar HTML/CSS de versiones distintas.
  */
 
-const VERSION = 'v5.0.4';
+const VERSION = 'v5.0.5';
 const CACHE_STATIC = `gpv-v5-static-${VERSION}`;
 
 const APP_FILE = './index.html';
@@ -42,8 +42,9 @@ self.addEventListener('install', (event) => {
         await caches.delete(CACHE_STATIC);
         throw error;
       }
-      // Las actualizaciones esperan confirmación para no interrumpir una visita.
-      if (!self.registration.active) await self.skipWaiting();
+      // El paquete ya está completo y verificado: toma el control de inmediato.
+      // La página se recarga sola al volver a abrirse (o al instante si no hay ficha abierta).
+      await self.skipWaiting();
     })()
   );
 });

@@ -2,6 +2,13 @@
 
 Todas las versiones relevantes de la app. La versión activa se declara en `sw.js` (`VERSION`) y en `<meta name="app-version">` de `index.html`.
 
+## v5.0.5 — 2026-12-19
+
+- **Corregido el contador de 180**: al abrir la app se descarta automáticamente la cartera guardada por versiones anteriores (no tenía el filtro de activos aplicado y no es posible reconstruirlo sin el Excel). La app pide cargar de nuevo el Excel; a partir de ahí solo se guardan y cuentan los activos (118 con el CDM de diciembre).
+- Cada cartera guardada incluye ahora `filterSchema: 1` y el estado `st` de cada distribuidor.
+- **Actualizaciones automáticas**: el service worker toma el control en cuanto el paquete está completo (`skipWaiting`) y la página se recarga sola al estar en la portada; si hay una ficha abierta, avisa para no interrumpir la visita.
+- Versión `v5.0.5` en `sw.js`, `index.html`, `assets/app.css` y `LEEME.txt`.
+
 ## v5.0.4 — 2026-12-19
 
 - **Solo distribuidores activos**: el lector filtra por la columna `Status Dealer` (`Activ` / `Inactiv`). Con el CDM de diciembre carga **118 activos** (antes 180), coincidiendo con "Número dealers" de `Portada`. Si el Excel no trae la columna, carga todas las filas.

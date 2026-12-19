@@ -2,7 +2,7 @@
 <html lang="es" class="h-full">
 <head>
   <meta charset="UTF-8">
-  <meta name="app-version" content="v5.0.4">
+  <meta name="app-version" content="v5.0.5">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>GPV | Consulta Pre-Visita</title>
   
@@ -48,8 +48,8 @@
       #settingsPanel { border-radius: 1rem; }
     }
   </style>
-  <link rel="stylesheet" href="./assets/utilities.css?v=v5.0.4">
-  <link rel="stylesheet" href="./assets/app.css?v=v5.0.4">
+  <link rel="stylesheet" href="./assets/utilities.css?v=v5.0.5">
+  <link rel="stylesheet" href="./assets/app.css?v=v5.0.5">
 </head>
 
 <body class="bg-slate-100 text-slate-800 antialiased font-sans min-h-full flex flex-col selection:bg-brand-yellow selection:text-brand-navy">
@@ -651,7 +651,7 @@
       </div>
 
       <div class="px-4 py-2 border-t border-slate-200 text-[10px] text-slate-400 flex items-center justify-between">
-        <span>GPV · v5.0.4</span>
+        <span>GPV · v5.0.5</span>
         <span>Sin datos precargados</span>
       </div>
     </div>
@@ -796,10 +796,24 @@
       if (stored) {
         try {
           const parsed = JSON.parse(stored);
+          let meta = {};
+          try { meta = JSON.parse(localStorage.getItem(STORAGE_KEY_META) || '{}') || {}; } catch(e) {}
+
+          // Las carteras guardadas antes de la v5.0.5 no estaban filtradas por
+          // "Status Dealer" (incluían inactivos). Sin el Excel no se puede saber
+          // cuáles eran inactivos: se descartan y se pide cargar el Excel de nuevo.
+          if (meta.filterSchema !== 1) {
+            localStorage.removeItem(STORAGE_KEY_DB);
+            localStorage.removeItem(STORAGE_KEY_META);
+            CURRENT_DEALERS_MAP = {};
+            updateStatusUI(0, '', '', {});
+            applyStateUI(false);
+            window.showToast('Cartera antigua descartada: vuelve a cargar tu Excel para aplicar el filtro de activos.');
+            return;
+          }
+
           if (parsed && typeof parsed === 'object' && Object.keys(parsed).length > 0) {
             CURRENT_DEALERS_MAP = parsed;
-            let meta = {};
-            try { meta = JSON.parse(localStorage.getItem(STORAGE_KEY_META) || '{}') || {}; } catch(e) {}
             // Versiones anteriores confundían las celdas vacías con cero.
             // No interpretar esos ceros antiguos como una caída confirmada.
             if (meta.projectionSchema !== 2) {
@@ -1173,7 +1187,8 @@
           coordinador: result.coordinador,
           comerciales: result.comerciales,
           hoja: sheetInfo.name,
-          portada: portada
+          portada: portada,
+          filterSchema: 1
         };
 
         meta.projectionSchema = 2;
@@ -1305,8 +1320,9 @@
 
         // Solo distribuidores activos ("Status Dealer": Activ / Inactiv).
         // Si el Excel no trae esa columna (modelos antiguos), se cargan todos.
+        let rawStatus = '';
         if (idxStatus !== -1) {
-          const rawStatus = row[idxStatus] == null ? '' : String(row[idxStatus]).trim();
+          rawStatus = row[idxStatus] == null ? '' : String(row[idxStatus]).trim();
           const normStatus = rawStatus.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
           if (normStatus && !normStatus.startsWith('activ')) continue;
         }
@@ -1329,6 +1345,7 @@
 
         out[rawId] = {
           id: rawId,
+          st: rawStatus,
           n: idxName !== -1 && row[idxName] ? String(row[idxName]).trim() : `Dealer ${rawId}`,
           cp: idxCp !== -1 && String(row[idxCp] ?? '').trim() ? String(row[idxCp]).trim().padStart(5, '0') : 's/d',
           z: idxSubzona !== -1 && String(row[idxSubzona] ?? '').trim() ? String(row[idxSubzona]).trim() : 's/d',
@@ -2023,6 +2040,7 @@ Comparativas mensuales basadas en PROY (estimación del Excel, no cierre real).`
     let deferredInstallPrompt = null;
     let swRegistration = null;
     let reloadForUpdate = false;
+    let hadSwController = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
     const SW_SUPPORTED = ('serviceWorker' in navigator) && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1');
 
     function setOfflineStatus(text, state) {
@@ -2055,9 +2073,12 @@ Comparativas mensuales basadas en PROY (estimación del Excel, no cierre real).`
     });
 
     window.applyAppUpdate = function() {
-      if (!swRegistration?.waiting) return;
       reloadForUpdate = true;
-      swRegistration.waiting.postMessage({ type: 'SKIP_WAITING' });
+      if (swRegistration?.waiting) {
+        swRegistration.waiting.postMessage({ type: 'SKIP_WAITING' });
+      } else {
+        location.reload();
+      }
     };
 
     function announceUpdate(reg) {
@@ -2128,8 +2149,19 @@ Comparativas mensuales basadas en PROY (estimación del Excel, no cierre real).`
           });
 
         navigator.serviceWorker.addEventListener('controllerchange', () => {
-          if (reloadForUpdate) location.reload();
-          else checkOfflineStatus();
+          const wasControlled = hadSwController;
+          hadSwController = true;
+          if (reloadForUpdate) { location.reload(); return; }
+          checkOfflineStatus();
+          if (!wasControlled) return; // primera instalación: no recargar
+          // Nueva versión activada: se aplica sola en la portada; si hay una ficha
+          // abierta se avisa para no interrumpir la visita.
+          if (!activeDealer) {
+            reloadForUpdate = true;
+            location.reload();
+          } else {
+            window.showToast('Nueva versión lista. Reabre la app al terminar la visita.');
+          }
         });
         navigator.serviceWorker.addEventListener('message', event => {
           if (event.data?.type !== 'OFFLINE_STATUS') return;
