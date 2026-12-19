@@ -1,5 +1,5 @@
-/* cartera-gpv-style:v5.0.1 */
-/* Cartera GPV: una libreta de campo, no un panel de administración. */
+/* gpv-style:v5.0.2 */
+/* GPV: una libreta de campo, no un panel de administración. */
 @font-face {
   font-family: 'Public Sans';
   src: url('./fonts/public-sans-variable.ttf') format('truetype');
@@ -8,7 +8,7 @@
   font-display: swap;
 }
 :root {
-  --gpv-style-version: 'v5.0.1';
+  --gpv-style-version: 'v5.0.2';
   color-scheme: light;
   --ink: #001e4d;
   --blue: #0057b8;

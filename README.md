@@ -1,19 +1,19 @@
-# Cartera GPV · Visor Táctico
+# GPV
 
 Aplicación web (PWA) para consultar la cartera de distribuidores antes de una visita: ventas, previsiones, objetivos y alertas tácticas. Funciona sin conexión y guarda los datos solo en el dispositivo.
 
-**Demo / pruebas:** https://manueldigimallorca-commits.github.io/CarteraGPV-v5/
+**Demo / pruebas:** https://manueldigimallorca-commits.github.io/GPV/
 
 > La app **no incluye ningún Excel ni cartera precargada**. Cada comercial carga su propio CDM desde la pantalla de inicio.
 
 ## Acceso rápido (QR)
 
-![QR de Cartera GPV](qr-cartera-gpv.png)
+![QR de GPV](qr-gpv.png)
 
-- **Enlace fijo:** https://manueldigimallorca-commits.github.io/CarteraGPV-v5/
-- **Archivos del QR:** [`qr-cartera-gpv.png`](qr-cartera-gpv.png) (para enviar) y [`qr-cartera-gpv.svg`](qr-cartera-gpv.svg) (vectorial, para imprimir).
+- **Enlace fijo:** https://manueldigimallorca-commits.github.io/GPV/
+- **Archivos del QR:** [`qr-gpv.png`](qr-gpv.png) (para enviar) y [`qr-gpv.svg`](qr-gpv.svg) (vectorial, para imprimir).
 - El QR apunta siempre a la URL de GitHub Pages. Aunque se actualicen versiones de la app, **el QR no cambia y sigue siendo válido**.
-- También se puede compartir el QR desde la URL pública: https://manueldigimallorca-commits.github.io/CarteraGPV-v5/qr-cartera-gpv.png
+- También se puede compartir el QR desde la URL pública: https://manueldigimallorca-commits.github.io/GPV/qr-gpv.png
 
 ---
 
@@ -38,13 +38,13 @@ GitHub Pages sirve todos los proyectos bajo el mismo origen (`manueldigimallorca
 
 | Recurso | v5 |
 |---|---|
-| Base de datos local | `cgpv5_dealers_db` |
-| Metadatos | `cgpv5_dealers_meta` |
-| Recientes | `cgpv5_recents` |
-| Notas | prefijo `cgpv5_notes_` |
-| Rótulos | prefijo `cgpv5_alias_` |
-| Caché del service worker | `cartera-gpv-v5-static-<VERSION>` |
-| `id` del manifest | `./index.html?app=cartera-gpv-v5` |
+| Base de datos local | `gpv5_dealers_db` |
+| Metadatos | `gpv5_dealers_meta` |
+| Recientes | `gpv5_recents` |
+| Notas | prefijo `gpv5_notes_` |
+| Rótulos | prefijo `gpv5_alias_` |
+| Caché del service worker | `gpv-v5-static-<VERSION>` |
+| `id` del manifest | `./index.html?app=gpv-v5` |
 
 La app nueva no borra ni modifica las claves de la app antigua (no hay migración automática; los datos antiguos quedan intactos en el dispositivo).
 
@@ -78,7 +78,7 @@ El lector (SheetJS) se ejecuta íntegramente en el navegador; el archivo no se e
 ## Estructura
 
 ```
-CarteraGPV-v5/
+GPV/
 ├── index.html                Aplicación completa
 ├── manifest.webmanifest      Manifest PWA
 ├── sw.js                     Service worker (paquete offline por versión)
@@ -107,7 +107,7 @@ No hay peticiones a CDNs ni a terceros: todo el paquete se sirve desde la propia
 - **Versión**: se declara en `sw.js` (`VERSION`) y debe coincidir con:
   - `<meta name="app-version" content="vX.Y.Z">` en `index.html`
   - las hojas enlazadas `assets/utilities.css?v=vX.Y.Z` y `assets/app.css?v=vX.Y.Z`
-  - el comentario inicial de `assets/app.css` (`/* cartera-gpv-style:vX.Y.Z */`) y `--gpv-style-version`
+  - el comentario inicial de `assets/app.css` (`/* gpv-style:vX.Y.Z */`) y `--gpv-style-version`
   - Si algo no coincide, el service worker no se activa (protección contra mezclar versiones).
 - Tras cambiar el HTML o CSS hay que subir la versión para que los móviles reciban la nueva caché.
 - Las actualizaciones del service worker esperan confirmación para no interrumpir una visita en curso.
@@ -135,9 +135,9 @@ No hay peticiones a CDNs ni a terceros: todo el paquete se sirve desde la propia
 
 ## Publicación
 
-- Repositorio: https://github.com/manueldigimallorca-commits/CarteraGPV-v5
+- Repositorio: https://github.com/manueldigimallorca-commits/GPV
 - GitHub Pages se sirve desde la rama `main`, carpeta raíz (`/`), con `.nojekyll`.
-- URL pública: https://manueldigimallorca-commits.github.io/CarteraGPV-v5/
+- URL pública: https://manueldigimallorca-commits.github.io/GPV/
 
 > **Importante:** los archivos de `datos/` (Excel reales) están en `.gitignore` y no deben subirse nunca al repositorio.
 

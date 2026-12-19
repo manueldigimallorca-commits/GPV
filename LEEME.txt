@@ -1,5 +1,5 @@
 ============================================================
-  Cartera GPV · Visor Tactico  (v5.0.1)
+  GPV · Visor Tactico  (v5.0.2)
 ============================================================
 
 Que es
@@ -115,10 +115,14 @@ pertenece a otro comercial antes de sustituir la cartera.
 
 Actualizaciones
 ---------------
-v5.0.1: identificador propio para la app nueva: claves de almacenamiento
-cgpv5_*, cache cartera-gpv-v5-* e id de manifest propio. Asi no comparte
-datos ni cache con versiones antiguas aunque esten en el mismo dominio.
-Incluye README y CHANGELOG en el repositorio.
+v5.0.2: la app y el repositorio pasan a llamarse GPV (a secas).
+Nuevas claves de almacenamiento gpv5_*, cache gpv-v5-*, id de
+manifest gpv-v5 y nueva URL https://manueldigimallorca-commits.github.io/GPV/.
+El QR se regenera con el nombre y la URL nuevos.
+
+v5.0.1: primera publicacion en repositorio propio con README y CHANGELOG.
+Incluye la migracion de la app a un identificador de almacenamiento y
+cache independiente de versiones antiguas.
 
 v5.0.0: la portada carga de la hoja Portada del CDM las ventas
 actuales (Proy) y el % de objetivo calculado sobre la proyeccion

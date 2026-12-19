@@ -1,6 +1,17 @@
-# Changelog · Cartera GPV v5
+# Changelog · GPV v5
 
 Todas las versiones relevantes de la app. La versión activa se declara en `sw.js` (`VERSION`) y en `<meta name="app-version">` de `index.html`.
+
+## v5.0.2 — 2026-12-19
+
+- **Nombre de la app: `GPV`** (antes "Cartera GPV"): título, cabecera, manifest (`name` y `short_name`), pie de ajustes, copia de seguridad (`app: "GPV"`) y QR.
+- **Repositorio renombrado a `GPV`**: nueva URL fija https://manueldigimallorca-commits.github.io/GPV/ y QR regenerado (`qr-gpv.png` / `qr-gpv.svg`) apuntando a esa URL.
+- **Identificadores renombrados** (la app aún no se había distribuido):
+  - almacenamiento: `gpv5_dealers_db`, `gpv5_dealers_meta`, `gpv5_recents`, prefijos `gpv5_notes_` y `gpv5_alias_`;
+  - caché del service worker: `gpv-v5-static-*`;
+  - `id` del manifest: `./index.html?app=gpv-v5`;
+  - copia de seguridad: `gpv_backup_AAAA-MM-DD_HHmm.json`.
+- Versión `v5.0.2` en `sw.js`, `index.html`, `assets/app.css` y `LEEME.txt`.
 
 ## v5.0.1 — 2026-12-19
 

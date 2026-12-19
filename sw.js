@@ -1,10 +1,10 @@
-/* Cartera GPV: paquete offline completo y coherente por versión.
+/* GPV: paquete offline completo y coherente por versión.
  * No se activa una versión si falta un recurso imprescindible.
  * Cache-first evita esperas de red y mezclar HTML/CSS de versiones distintas.
  */
 
-const VERSION = 'v5.0.1';
-const CACHE_STATIC = `cartera-gpv-v5-static-${VERSION}`;
+const VERSION = 'v5.0.2';
+const CACHE_STATIC = `gpv-v5-static-${VERSION}`;
 
 const APP_FILE = './index.html';
 
@@ -35,7 +35,7 @@ self.addEventListener('install', (event) => {
         if (!html.includes(`<meta name="app-version" content="${VERSION}">`) ||
             !html.includes(`./assets/app.css?v=${VERSION}`) ||
             !html.includes(`./assets/utilities.css?v=${VERSION}`) ||
-            !css.includes(`/* cartera-gpv-style:${VERSION} */`)) {
+            !css.includes(`/* gpv-style:${VERSION} */`)) {
           throw new Error('HTML y CSS deben pertenecer a la misma versión que el service worker');
         }
       } catch (error) {
@@ -55,7 +55,7 @@ self.addEventListener('activate', (event) => {
       const keys = await caches.keys();
       await Promise.all(
         keys
-          .filter((k) => k.startsWith('cartera-gpv-v5-') && k !== CACHE_STATIC)
+          .filter((k) => k.startsWith('gpv-v5-') && k !== CACHE_STATIC)
           .map((k) => caches.delete(k))
       );
       await self.clients.claim();

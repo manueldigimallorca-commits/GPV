@@ -1,4 +1,4 @@
-Recursos locales de Cartera GPV
+Recursos locales de GPV
 ==============================
 utilities.css: utilidades Tailwind CSS 3.4.19 compiladas para este proyecto.
 app.css: identidad visual y distribucion responsive.
