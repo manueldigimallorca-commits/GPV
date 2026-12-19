@@ -1,5 +1,5 @@
 ============================================================
-  GPV · Visor Tactico  (v5.0.7)
+  GPV · Visor Tactico  (v5.0.8)
 ============================================================
 
 Que es
@@ -121,6 +121,11 @@ Formatos de Excel admitidos:
 
 Actualizaciones
 ---------------
+v5.0.8: "Fibra Smart" pasa a llamarse "Fibra". El orden de las tarjetas
+de evolucion de ventas depende de Acceso a Fibra:
+  - Con Fibra habilitada: Fibra, Movil pospago, Prepago, TV.
+  - Sin Fibra habilitada: Prepago, Movil pospago, Fibra, TV.
+
 v5.0.7: las proyecciones (PROY) se redondean al entero mas cercano.
 
 v5.0.6: en la ficha del distribuidor se muestran siempre Fibra

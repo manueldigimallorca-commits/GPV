@@ -2,7 +2,7 @@
 <html lang="es" class="h-full">
 <head>
   <meta charset="UTF-8">
-  <meta name="app-version" content="v5.0.7">
+  <meta name="app-version" content="v5.0.8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>GPV | Consulta Pre-Visita</title>
   
@@ -48,8 +48,8 @@
       #settingsPanel { border-radius: 1rem; }
     }
   </style>
-  <link rel="stylesheet" href="./assets/utilities.css?v=v5.0.7">
-  <link rel="stylesheet" href="./assets/app.css?v=v5.0.7">
+  <link rel="stylesheet" href="./assets/utilities.css?v=v5.0.8">
+  <link rel="stylesheet" href="./assets/app.css?v=v5.0.8">
 </head>
 
 <body class="bg-slate-100 text-slate-800 antialiased font-sans min-h-full flex flex-col selection:bg-brand-yellow selection:text-brand-navy">
@@ -384,12 +384,12 @@
       </div>
       <details class="trend-help"><summary>Cómo interpretar las cifras</summary><p>ACT: ventas acumuladas del mes. PROY: estimación del Excel, no un cierre real. M-1, M-2 y M-3: meses anteriores. LY: mismo mes del año anterior. s/d: dato no disponible.</p></details>
 
-      <!-- 1. FIBRA SMART (Se compacta automáticamente si no tiene acceso ni ventas) -->
-      <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-3">
+      <!-- 1. FIBRA (siempre visible; orden según acceso a Fibra) -->
+      <div id="cardFibra" class="bg-white rounded-xl border border-slate-200 shadow-xs p-3">
         <div class="flex flex-wrap gap-2 items-center justify-between mb-1.5">
           <div class="flex items-center gap-1.5">
             <span class="w-2.5 h-2.5 rounded-full bg-brand-cyan"></span>
-            <span class="text-xs font-black text-slate-900">Fibra Smart</span>
+            <span class="text-xs font-black text-slate-900">Fibra</span>
           </div>
         </div>
 
@@ -460,7 +460,7 @@
       </div>
 
       <!-- 3. MÓVIL POSPAGO -->
-      <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-3">
+      <div id="cardMovil" class="bg-white rounded-xl border border-slate-200 shadow-xs p-3">
         <div class="flex flex-wrap gap-2 items-center justify-between mb-2">
           <div class="flex items-center gap-1.5">
             <span class="w-2.5 h-2.5 rounded-full bg-brand-blue"></span>
@@ -497,7 +497,7 @@
       </div>
 
       <!-- 4. PREPAGO -->
-      <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-3">
+      <div id="cardPrepago" class="bg-white rounded-xl border border-slate-200 shadow-xs p-3">
         <div class="flex flex-wrap gap-2 items-center justify-between mb-2">
           <div class="flex items-center gap-1.5">
             <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
@@ -647,7 +647,7 @@
       </div>
 
       <div class="px-4 py-2 border-t border-slate-200 text-[10px] text-slate-400 flex items-center justify-between">
-        <span>GPV · v5.0.7</span>
+        <span>GPV · v5.0.8</span>
         <span>Sin datos precargados</span>
       </div>
     </div>
@@ -795,7 +795,7 @@
           let meta = {};
           try { meta = JSON.parse(localStorage.getItem(STORAGE_KEY_META) || '{}') || {}; } catch(e) {}
 
-          // Las carteras guardadas antes de la v5.0.7 no estaban filtradas por
+          // Las carteras guardadas antes de la v5.0.8 no estaban filtradas por
           // "Status Dealer" (incluían inactivos). Sin el Excel no se puede saber
           // cuáles eran inactivos: se descartan y se pide cargar el Excel de nuevo.
           if (meta.filterSchema !== 1) {
@@ -1538,9 +1538,24 @@
     };
 
     // --- RENDER DEDICATED DEALER CARD ---
+    // Orden de las tarjetas de evolución de ventas según tenga Fibra habilitada.
+    // (Las cuatro se muestran siempre; solo cambia el orden).
+    function orderDealerSalesCards(hasFibra) {
+      const container = document.getElementById('dealerSales');
+      if (!container) return;
+      const order = hasFibra
+        ? ['cardFibra', 'cardMovil', 'cardPrepago', 'cardTv']
+        : ['cardPrepago', 'cardMovil', 'cardFibra', 'cardTv'];
+      order.forEach(id => {
+        const card = document.getElementById(id);
+        if (card) container.appendChild(card);
+      });
+    }
+
     function renderDealerCard(d) {
       activeDealer = d;
       saveToRecents(d);
+      orderDealerSalesCards(!!d.f_acc);
 
       const setTxt = (id, val) => {
         const el = document.getElementById(id);
@@ -1961,7 +1976,7 @@ ${aliasLine}📌 ${d.cp} · ${d.z} (${d.m})
 📶 Huella: ${d.h} | Fibra: ${d.f_acc ? 'Habilitada' : 'No'}${d.ff ? ' | Alta: ' + d.ff : ''}
 
 📊 *BALANCE COMERCIAL :*
-• Fibra Smart: Act *${formatMetric(d.fib.act)}* (Proy: ${formatMetric(d.fib.proy)} | M-1: ${formatMetric(d.fib.m1)} | M-2: ${formatMetric(d.fib.m2)} | M-3: ${formatMetric(d.fib.m3)} | LY: ${formatMetric(d.fib.ly)})
+• Fibra: Act *${formatMetric(d.fib.act)}* (Proy: ${formatMetric(d.fib.proy)} | M-1: ${formatMetric(d.fib.m1)} | M-2: ${formatMetric(d.fib.m2)} | M-3: ${formatMetric(d.fib.m3)} | LY: ${formatMetric(d.fib.ly)})
 • TV: Act *${formatMetric(d.tv.act)}* (Proy: ${formatMetric(d.tv.proy)} | M-1: ${formatMetric(d.tv.m1)} | M-2: ${formatMetric(d.tv.m2)} | M-3: ${formatMetric(d.tv.m3)} | LY: ${formatMetric(d.tv.ly)})
 • Móvil pospago: Act *${formatMetric(d.mov.act)}* (Proy: ${formatMetric(d.mov.proy)} | M-1: ${formatMetric(d.mov.m1)} | M-2: ${formatMetric(d.mov.m2)} | M-3: ${formatMetric(d.mov.m3)} | LY: ${formatMetric(d.mov.ly)})
 • Prepago: Act *${formatMetric(d.p.act)}* (Proy: ${formatMetric(d.p.proy)} | M-1: ${formatMetric(d.p.m1)} | M-2: ${formatMetric(d.p.m2)} | M-3: ${formatMetric(d.p.m3)} | LY: ${formatMetric(d.p.ly)})`;

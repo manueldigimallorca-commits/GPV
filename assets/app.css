@@ -1,4 +1,4 @@
-/* gpv-style:v5.0.7 */
+/* gpv-style:v5.0.8 */
 /* GPV: una libreta de campo, no un panel de administración. */
 @font-face {
   font-family: 'Public Sans';
@@ -8,7 +8,7 @@
   font-display: swap;
 }
 :root {
-  --gpv-style-version: 'v5.0.7';
+  --gpv-style-version: 'v5.0.8';
   color-scheme: light;
   --ink: #001e4d;
   --blue: #0057b8;
