@@ -2,6 +2,14 @@
 
 Todas las versiones relevantes de la app. La versión activa se declara en `sw.js` (`VERSION`) y en `<meta name="app-version">` de `index.html`.
 
+## v5.0.13 — 2026-12-19
+
+- **Bloque "Avisos" en la ficha del dealer**, debajo de sus datos y antes de "Evolución de ventas":
+  - Solo aparece si el dealer tiene alguna alerta; usa exactamente las mismas reglas y umbrales que el modal "Prioridades".
+  - Muestra cada aviso con su motivo (ventas a cero con M-1, objetivo bajo con Proy/Obj, bonos altos con Prepago bajo).
+- **Punto ámbar** junto al nombre de los dealers con avisos en las sugerencias del buscador y en "Recientes".
+- Versión `v5.0.13` en `sw.js`, `index.html`, `assets/app.css` y `LEEME.txt`.
+
 ## v5.0.12 — 2026-12-19
 
 - **Píldora "Objetivo X · Y %"** en la cabecera de cada tarjeta de producto de la ficha:

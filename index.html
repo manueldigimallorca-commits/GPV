@@ -2,7 +2,7 @@
 <html lang="es" class="h-full">
 <head>
   <meta charset="UTF-8">
-  <meta name="app-version" content="v5.0.12">
+  <meta name="app-version" content="v5.0.13">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>GPV | Consulta Pre-Visita</title>
   
@@ -48,8 +48,8 @@
       #settingsPanel { border-radius: 1rem; }
     }
   </style>
-  <link rel="stylesheet" href="./assets/utilities.css?v=v5.0.12">
-  <link rel="stylesheet" href="./assets/app.css?v=v5.0.12">
+  <link rel="stylesheet" href="./assets/utilities.css?v=v5.0.13">
+  <link rel="stylesheet" href="./assets/app.css?v=v5.0.13">
 </head>
 
 <body class="bg-slate-100 text-slate-800 antialiased font-sans min-h-full flex flex-col selection:bg-brand-yellow selection:text-brand-navy">
@@ -377,6 +377,12 @@
       </div>
     </div>
 
+    <!-- Avisos del dealer (solo se muestra si tiene alguna alerta) -->
+    <section id="dealerAlerts" class="hidden" aria-live="polite">
+      <div id="dealerAlertsTitle"><span aria-hidden="true">⚠️</span><span>Avisos</span></div>
+      <ul id="dealerAlertsList"></ul>
+    </section>
+
     <!-- SALES EVOLUTION CARDS -->
     <div id="dealerSales" class="space-y-2.5">
       <div class="flex items-center justify-between px-1">
@@ -664,7 +670,7 @@
       </div>
 
       <div class="px-4 py-2 border-t border-slate-200 text-[10px] text-slate-400 flex items-center justify-between">
-        <span>GPV · v5.0.12</span>
+        <span>GPV · v5.0.13</span>
         <span>Sin datos precargados</span>
       </div>
     </div>
@@ -844,7 +850,7 @@
           let meta = {};
           try { meta = JSON.parse(localStorage.getItem(STORAGE_KEY_META) || '{}') || {}; } catch(e) {}
 
-          // Las carteras guardadas antes de la v5.0.12 no estaban filtradas por
+          // Las carteras guardadas antes de la v5.0.13 no estaban filtradas por
           // "Status Dealer" (incluían inactivos). Sin el Excel no se puede saber
           // cuáles eran inactivos: se descartan y se pide cargar el Excel de nuevo.
           if (meta.filterSchema !== 1) {
@@ -1074,32 +1080,69 @@
     // --- PRIORIDADES / ALERTAS (calculadas sobre la cartera cargada) ---
     const ALERT_PRODUCTS = [['fib', 'Fibra'], ['mov', 'Móvil'], ['p', 'Prepago'], ['tv', 'TV']];
 
+    // Devuelve los avisos de un dealer (mismas reglas que el modal de Prioridades).
+    function getDealerAlertItems(d) {
+      const items = [];
+      if (!d) return items;
+      const zeroItems = [];
+      const lowItems = [];
+      for (const [key, label] of ALERT_PRODUCTS) {
+        const m = d[key] || {};
+        // 1) Ventas a cero con actividad previa (caída a cero este mes).
+        if (m.act === 0 && typeof m.m1 === 'number' && m.m1 > 0) {
+          zeroItems.push(`${label}: 0 este mes (M-1: ${formatMetric(m.m1)})`);
+        }
+        // 2) Objetivo bajo: menos del 60 % y con proyección > 0.
+        if (typeof m.obj === 'number' && m.obj > 0 && typeof m.proy === 'number' && m.proy > 0 &&
+            typeof m.cump === 'number' && m.cump < 0.6) {
+          lowItems.push(`${label}: ${Math.round(m.cump * 100)} % (Proy ${formatMetric(m.proy)} / Obj ${formatGoalNumber(m.obj)})`);
+        }
+      }
+      if (zeroItems.length) items.push({ group: 'zero', label: 'Ventas a cero', detail: zeroItems.join(' · ') });
+      if (lowItems.length) items.push({ group: 'low', label: 'Objetivo bajo', detail: lowItems.join(' · ') });
+      // 3) Bonos altos con Prepago bajo (descompensado).
+      if (typeof d.bonos === 'number' && d.bonos >= 100 && typeof d.p?.act === 'number' && d.p.act <= 5) {
+        items.push({ group: 'bonus', label: 'Bonos altos con Prepago bajo', detail: `${formatMetric(d.bonos)} bonos · Prepago ${formatMetric(d.p.act)}` });
+      }
+      return items;
+    }
+
     function computeDealerAlerts() {
       const zero = [], low = [], bonus = [];
       for (const d of Object.values(CURRENT_DEALERS_MAP)) {
-        const zeroItems = [];
-        const lowItems = [];
-        for (const [key, label] of ALERT_PRODUCTS) {
-          const m = d[key] || {};
-          // 1) Ventas a cero con actividad previa (caída a cero este mes).
-          if (m.act === 0 && typeof m.m1 === 'number' && m.m1 > 0) {
-            zeroItems.push(`${label}: 0 este mes (M-1: ${formatMetric(m.m1)})`);
-          }
-          // 2) Objetivo bajo: menos del 60 % y con proyección > 0.
-          if (typeof m.obj === 'number' && m.obj > 0 && typeof m.proy === 'number' && m.proy > 0 &&
-              typeof m.cump === 'number' && m.cump < 0.6) {
-            lowItems.push(`${label}: ${Math.round(m.cump * 100)} % (Proy ${formatMetric(m.proy)} / Obj ${formatGoalNumber(m.obj)})`);
-          }
-        }
-        if (zeroItems.length) zero.push({ id: d.id, n: d.n, detail: zeroItems.join(' · ') });
-        if (lowItems.length) low.push({ id: d.id, n: d.n, detail: lowItems.join(' · ') });
-        // 3) Bonos altos con Prepago bajo (descompensado).
-        if (typeof d.bonos === 'number' && d.bonos >= 100 && typeof d.p?.act === 'number' && d.p.act <= 5) {
-          bonus.push({ id: d.id, n: d.n, detail: `Bonos ${formatMetric(d.bonos)} · Prepago ${formatMetric(d.p.act)}` });
+        for (const it of getDealerAlertItems(d)) {
+          const entry = { id: d.id, n: d.n, detail: it.detail };
+          if (it.group === 'zero') zero.push(entry);
+          else if (it.group === 'low') low.push(entry);
+          else if (it.group === 'bonus') bonus.push(entry);
         }
       }
       const byName = (a, b) => String(a.n || '').localeCompare(String(b.n || ''), 'es');
       return { zero: zero.sort(byName), low: low.sort(byName), bonus: bonus.sort(byName) };
+    }
+
+    // Punto ámbar para dealers con avisos en buscador y recientes.
+    function alertDotHtml(dealerId) {
+      const dealer = CURRENT_DEALERS_MAP[dealerId];
+      if (!dealer || getDealerAlertItems(dealer).length === 0) return '';
+      return '<span class="alert-dot" title="Tiene avisos" aria-label="Con avisos"></span>';
+    }
+
+    // Bloque "Avisos" dentro de la ficha del dealer (solo si tiene alguno).
+    function renderDealerAlertsCard(d) {
+      const box = document.getElementById('dealerAlerts');
+      const list = document.getElementById('dealerAlertsList');
+      if (!box || !list) return;
+      const items = getDealerAlertItems(d);
+      if (items.length === 0) {
+        box.classList.add('hidden');
+        list.innerHTML = '';
+        return;
+      }
+      list.innerHTML = items.map(it =>
+        `<li><strong>${escapeHtml(it.label)}:</strong> ${escapeHtml(it.detail)}</li>`
+      ).join('');
+      box.classList.remove('hidden');
     }
 
     function updateAlertsButton() {
@@ -1657,7 +1700,7 @@
             <div>
               <div class="flex items-center gap-2">
                 <span class="font-mono font-bold text-xs bg-brand-navy text-brand-yellow px-1.5 py-0.5 rounded">${escapeHtml(d.id)}</span>
-                <span class="text-xs font-bold text-slate-900">${escapeHtml(d.n)}</span>
+                <span class="text-xs font-bold text-slate-900">${escapeHtml(d.n)}</span>${alertDotHtml(d.id)}
               </div>
               ${aliasHtml}
               <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(d.cp)} · ${escapeHtml(d.z)} (${escapeHtml(d.m)})</div>
@@ -1800,6 +1843,7 @@
       saveToRecents(d);
       orderDealerSalesCards(!!d.f_acc);
       renderDealerObjectives(d);
+      renderDealerAlertsCard(d);
 
       const setTxt = (id, val) => {
         const el = document.getElementById(id);
@@ -2022,7 +2066,7 @@
           >
             <div class="flex items-center gap-2 truncate pr-2">
               <span class="font-mono font-bold text-xs bg-brand-navy text-brand-yellow px-2 py-0.5 rounded">${escapeHtml(r.id)}</span>
-              <span class="text-xs font-bold text-slate-800 truncate">${escapeHtml(r.n)}${aliasHtml}</span>
+              <span class="text-xs font-bold text-slate-800 truncate">${escapeHtml(r.n)}${aliasHtml}</span>${alertDotHtml(r.id)}
             </div>
             <span class="text-[11px] text-slate-400 font-medium shrink-0">${escapeHtml(r.cp)}</span>
           </div>

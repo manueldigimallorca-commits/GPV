@@ -1,4 +1,4 @@
-/* gpv-style:v5.0.12 */
+/* gpv-style:v5.0.13 */
 /* GPV: una libreta de campo, no un panel de administración. */
 @font-face {
   font-family: 'Public Sans';
@@ -8,7 +8,7 @@
   font-display: swap;
 }
 :root {
-  --gpv-style-version: 'v5.0.12';
+  --gpv-style-version: 'v5.0.13';
   color-scheme: light;
   --ink: #001e4d;
   --blue: #0057b8;
@@ -228,6 +228,16 @@ input:focus-visible, textarea:focus-visible { outline-offset: 2px; }
 .obj-pill[data-level='low'] { color: #0057b8; background: #e8f1ff; }
 .obj-pill[data-level='medium'] { color: #087f8c; background: #e3f6f7; }
 .obj-pill[data-level='high'] { color: #087f5b; background: #e4f5ee; }
+/* Bloque de avisos dentro de la ficha del dealer */
+#dealerAlerts { padding: 16px 18px; border-radius: 12px; border: 1px solid #f1d48a; background: #fff9e8; color: #5c4300; }
+#dealerAlerts.hidden { display: none !important; }
+#dealerAlertsTitle { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; letter-spacing: -.01em; margin-bottom: 4px; }
+#dealerAlertsList { list-style: none; margin: 0; padding: 0; font-size: 12px; line-height: 1.55; }
+#dealerAlertsList li { padding: 6px 0; }
+#dealerAlertsList li + li { border-top: 1px solid rgba(120, 80, 0, .14); }
+#dealerAlertsList strong { font-weight: 700; }
+/* Punto ámbar: dealer con avisos en buscador y recientes */
+.alert-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #d97706; flex: none; }
 .dealer-bottom-space { display: none; }
 @media (min-width: 640px) {
   .welcome-panel { grid-template-columns: 1.1fr 1fr; }

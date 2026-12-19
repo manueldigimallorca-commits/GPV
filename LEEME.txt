@@ -1,5 +1,5 @@
 ============================================================
-  GPV · Visor Tactico  (v5.0.12)
+  GPV · Visor Tactico  (v5.0.13)
 ============================================================
 
 Que es
@@ -121,6 +121,10 @@ Formatos de Excel admitidos:
 
 Actualizaciones
 ---------------
+v5.0.13: la ficha del dealer muestra un bloque de Avisos si tiene
+alguna prioridad; buscador y recientes marcan con punto ambar los
+dealers con avisos.
+
 v5.0.12: pildora "Objetivo X · Y %" en cada tarjeta de producto, periodo
 del CDM en la portada y boton "Prioridades" con avisos de ventas a cero,
 objetivo bajo y bonos altos con prepago bajo.

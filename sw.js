@@ -3,7 +3,7 @@
  * Cache-first evita esperas de red y mezclar HTML/CSS de versiones distintas.
  */
 
-const VERSION = 'v5.0.12';
+const VERSION = 'v5.0.13';
 const CACHE_STATIC = `gpv-v5-static-${VERSION}`;
 
 const APP_FILE = './index.html';

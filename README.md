@@ -38,6 +38,7 @@ Aplicación web (PWA) para consultar la cartera de distribuidores antes de una v
 - **Píldora "Objetivo X · Y %"** en la cabecera de cada tarjeta de producto (solo si el dealer tiene objetivo > 0). El % es `Proy/Obj` con los valores sin redondear del Excel.
 - **Periodo del CDM** visible en la portada (`CDM Dic 2026 · Importado: …`), tomado de la fecha de modificación del Excel.
 - **Prioridades (N)**: modal en la portada con tres grupos de alertas: ventas a cero con actividad previa (ACT = 0 y M-1 > 0), objetivo bajo (< 60 % con proyección > 0) y bonos altos con Prepago bajo (Bonos ≥ 100 y Prepago ≤ 5).
+- **Avisos en la ficha**: si el dealer tiene alguna alerta, se muestra un bloque "Avisos" debajo de sus datos con el mismo detalle. En el buscador y en recientes, los dealers con avisos llevan un punto ámbar.
 
 ### Identificador aislado (no mezclar con la app antigua)
 
