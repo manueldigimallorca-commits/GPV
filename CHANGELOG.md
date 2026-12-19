@@ -2,6 +2,12 @@
 
 Todas las versiones relevantes de la app. La versión activa se declara en `sw.js` (`VERSION`) y en `<meta name="app-version">` de `index.html`.
 
+## v5.0.3 — 2026-12-19
+
+- Texto de portada: se elimina "Móvil" → *"Selecciona el archivo CDM de tu cartera…"*.
+- Misma corrección en las instrucciones de `LEEME.txt`.
+- Versión `v5.0.3` en `sw.js`, `index.html`, `assets/app.css` y `LEEME.txt`.
+
 ## v5.0.2 — 2026-12-19
 
 - **Nombre de la app: `GPV`** (antes "Cartera GPV"): título, cabecera, manifest (`name` y `short_name`), pie de ajustes, copia de seguridad (`app: "GPV"`) y QR.
