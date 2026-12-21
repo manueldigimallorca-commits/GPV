@@ -2,7 +2,7 @@
 <html lang="es" class="h-full">
 <head>
   <meta charset="UTF-8">
-  <meta name="app-version" content="v5.0.13">
+  <meta name="app-version" content="v5.0.14">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>GPV | Consulta Pre-Visita</title>
   
@@ -48,8 +48,8 @@
       #settingsPanel { border-radius: 1rem; }
     }
   </style>
-  <link rel="stylesheet" href="./assets/utilities.css?v=v5.0.13">
-  <link rel="stylesheet" href="./assets/app.css?v=v5.0.13">
+  <link rel="stylesheet" href="./assets/utilities.css?v=v5.0.14">
+  <link rel="stylesheet" href="./assets/app.css?v=v5.0.14">
 </head>
 
 <body class="bg-slate-100 text-slate-800 antialiased font-sans min-h-full flex flex-col selection:bg-brand-yellow selection:text-brand-navy">
@@ -670,7 +670,7 @@
       </div>
 
       <div class="px-4 py-2 border-t border-slate-200 text-[10px] text-slate-400 flex items-center justify-between">
-        <span>GPV · v5.0.13</span>
+        <span>GPV · v5.0.14</span>
         <span>Sin datos precargados</span>
       </div>
     </div>
@@ -715,6 +715,10 @@
             <span id="goalPrepagoObj" class="goals-num">—</span>
             <span id="goalPrepagoProy" class="goals-num">—</span>
             <span id="goalPrepagoPct" class="goals-num">—</span>
+          </div>
+          <div id="goalsVariableRow" class="goals-variable">
+            <span class="goals-variable-label">Variable</span>
+            <span id="goalVariablePct" class="goals-variable-value">—</span>
           </div>
         </div>
         <p id="goalsEmpty" class="hidden">Este Excel no incluye la hoja Portada. Carga un CDM actualizado para ver los objetivos.</p>
@@ -1000,6 +1004,22 @@
       return null;
     }
 
+    // Variable: media ponderada de los % de Fibra (50 %), Pospago (25 %) y Prepago (25 %).
+    // TV no pondera. Si faltara algún servicio, se reparte el peso entre los disponibles.
+    const VARIABLE_WEIGHTS = [['fib', 0.5], ['mov', 0.25], ['p', 0.25]];
+    function computeVariableRatio(portada) {
+      if (!portada) return null;
+      let weighted = 0;
+      let totalWeight = 0;
+      for (const [key, weight] of VARIABLE_WEIGHTS) {
+        const ratio = portadaPercent(portada[key]);
+        if (typeof ratio !== 'number' || !Number.isFinite(ratio)) continue;
+        weighted += ratio * weight;
+        totalWeight += weight;
+      }
+      return totalWeight > 0 ? weighted / totalWeight : null;
+    }
+
     function renderPortadaSummary(totals = calculatePortfolioTotals(CURRENT_DEALERS_MAP)) {
       const button = document.getElementById('editGoalsBtn');
       if (button) button.textContent = 'Ver objetivos';
@@ -1064,6 +1084,17 @@
         setText(proy, entry && Number.isFinite(entry.proy) ? formatWhole(entry.proy) : '—');
         const ratio = entry ? portadaPercent(entry) : null;
         setText(pct, ratio == null ? '—' : formatRatioPercent(ratio));
+      }
+
+      const variableRatio = computeVariableRatio(portada);
+      const variableText = variableRatio == null ? '—' : formatRatioPercent(variableRatio);
+      const variablePctEl = document.getElementById('goalVariablePct');
+      if (variablePctEl) variablePctEl.textContent = variableText;
+      const variableRow = document.getElementById('goalsVariableRow');
+      if (variableRow) {
+        const detail = `Variable: media ponderada de Fibra 50 %, Pospago 25 % y Prepago 25 %${variableRatio == null ? ' (sin datos suficientes)' : ': ' + variableText}`;
+        variableRow.setAttribute('aria-label', detail);
+        variableRow.title = detail;
       }
 
       document.getElementById('goalsModal').classList.remove('hidden');

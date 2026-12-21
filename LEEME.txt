@@ -1,5 +1,5 @@
 ============================================================
-  GPV · Visor Tactico  (v5.0.13)
+  GPV · Visor Tactico  (v5.0.14)
 ============================================================
 
 Que es
@@ -121,6 +121,10 @@ Formatos de Excel admitidos:
 
 Actualizaciones
 ---------------
+v5.0.14: en la ventana Objetivos, la tabla se ajusta mejor a la
+pantalla del movil y debajo de Prepago aparece la fila Variable
+(media ponderada: Fibra 50 %, Pospago 25 %, Prepago 25 %).
+
 v5.0.13: la ficha del dealer muestra un bloque de Avisos si tiene
 alguna prioridad; buscador y recientes marcan con punto ambar los
 dealers con avisos.

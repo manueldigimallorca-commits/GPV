@@ -1,4 +1,4 @@
-/* gpv-style:v5.0.13 */
+/* gpv-style:v5.0.14 */
 /* GPV: una libreta de campo, no un panel de administración. */
 @font-face {
   font-family: 'Public Sans';
@@ -8,7 +8,7 @@
   font-display: swap;
 }
 :root {
-  --gpv-style-version: 'v5.0.13';
+  --gpv-style-version: 'v5.0.14';
   color-scheme: light;
   --ink: #001e4d;
   --blue: #0057b8;
@@ -191,17 +191,22 @@ input:focus-visible, textarea:focus-visible { outline-offset: 2px; }
 .goals-body { padding: 20px 24px 24px; }
 #goalsHint { font-size: 14px; color: var(--muted); line-height: 1.6; }
 .goals-table { margin-top: 18px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-.goals-row { display: grid; grid-template-columns: minmax(0, 1.25fr) repeat(3, minmax(0, 1fr)); align-items: center; gap: 6px; padding: 12px 14px; }
+.goals-row { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .9fr) minmax(0, 1.05fr) minmax(0, 1.05fr); align-items: center; gap: 6px; padding: 12px 14px; }
+.goals-row > span { min-width: 0; }
 .goals-row + .goals-row { border-top: 1px solid var(--line); }
-.goals-row-head { background: #f4f8fc; color: var(--muted); font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: .02em; }
+.goals-row-head { background: #f4f8fc; color: var(--muted); font-size: 10.5px; font-weight: 650; line-height: 1.25; text-transform: uppercase; letter-spacing: .01em; }
+.goals-row-head span { white-space: nowrap; }
 .goals-row-head span:not(:first-child), .goals-num { text-align: right; }
-.goals-service { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 650; color: var(--ink); }
+.goals-service { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 650; color: var(--ink); white-space: nowrap; }
 .goals-service::before { content: ''; width: 7px; height: 7px; border-radius: 50%; flex: none; background: var(--product-color, var(--blue)); }
 .goals-fibra { --product-color: #00a9d6; }
 .goals-tv { --product-color: #7c3aed; }
 .goals-pospago { --product-color: #0057b8; }
 .goals-prepago { --product-color: #d48a00; }
 .goals-num { font-size: 14px; font-weight: 650; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.goals-variable { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 14px; background: linear-gradient(115deg, #001e4d 0%, #0b3f86 100%); color: #fff; }
+.goals-variable-label { font-size: 17px; font-weight: 750; letter-spacing: -.015em; color: var(--yellow); }
+.goals-variable-value { font-size: 28px; line-height: 1; font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; color: #fff; }
 #goalsEmpty { margin-top: 18px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: #f7faff; color: var(--muted); font-size: 13px; line-height: 1.6; }
 .goals-actions { display: flex; gap: 12px; margin-top: 22px; }
 .goals-actions button { flex: 1; padding: 10px 12px; min-height: 48px; border-radius: 8px; font-size: 14px; font-weight: 650; }
@@ -287,17 +292,34 @@ input:focus-visible, textarea:focus-visible { outline-offset: 2px; }
   .goal-percentage { font-size: 18px; }
   .goal-target { font-size: 10px; }
 }
-@media (max-width: 359px) {
+@media (max-width: 420px) {
+  #goalsModal { padding-left: max(12px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right)); }
+  .goals-dialog-heading { padding: 14px 16px; }
+  .goals-body { padding: 16px 14px 18px; }
+  .goals-table { margin-top: 14px; }
+  .goals-row { gap: 4px; padding: 11px 10px; }
+  .goals-row-head { font-size: 9.5px; letter-spacing: 0; }
+  .goals-service { gap: 6px; font-size: 13px; }
+  .goals-num { font-size: 13px; }
+  .goals-variable { padding: 13px 12px; }
+  .goals-variable-label { font-size: 16px; }
+  .goals-variable-value { font-size: 26px; }
+}
+@media (max-width: 339px) {
   .total-product { padding: 13px 10px; column-gap: 5px; }
   .goal-label { font-size: 10px; }
   .goal-percentage { font-size: 16px; }
   .goal-target { font-size: 9.5px; }
   .total-product > dd > strong { font-size: 22px; }
-  .goals-dialog-heading { padding-inline: 16px; }
-  .goals-body { padding-inline: 16px; }
-  .goals-row { padding: 10px 10px; gap: 4px; }
-  .goals-row-head { font-size: 10px; }
-  .goals-service, .goals-num { font-size: 13px; }
+  .goals-dialog-heading { padding-inline: 14px; }
+  .goals-body { padding-inline: 12px; }
+  .goals-row { padding: 10px 8px; }
+  .goals-row-head { font-size: 9px; }
+  .goals-service { gap: 5px; font-size: 12.5px; }
+  .goals-service::before { width: 6px; height: 6px; }
+  .goals-num { font-size: 12.5px; }
+  .goals-variable-label { font-size: 15px; }
+  .goals-variable-value { font-size: 24px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

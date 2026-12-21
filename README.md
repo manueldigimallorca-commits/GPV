@@ -23,6 +23,7 @@ Aplicación web (PWA) para consultar la cartera de distribuidores antes de una v
 
 - Las tarjetas de **Ventas actuales** muestran, por producto, las ventas **ACT** de la cartera activa (`Base General`). A su lado, el **% objetivo** es el `Cump` de la hoja `Portada` (calculado sobre la proyección, no sobre el ACT) y debajo aparece el **objetivo numérico** a alcanzar (`Obj` de `Portada`).
 - El enlace **Ver objetivos** abre una tabla de solo lectura con objetivo, proyección y % de cada servicio (Fibra, TV, Pospago y Prepago). Los objetivos ya no se editan a mano: vienen del CDM.
+- Debajo de la tabla, la fila **Variable** muestra la media ponderada de los % de cumplimiento: **Fibra 50 %, Pospago 25 % y Prepago 25 %** (TV no pondera).
 - La hoja se localiza por su nombre (`Portada`) y cada valor por su etiqueta (`Proy Fibra`, `Obj fibra`, `Cump fibra`, etc.), no por celdas fijas.
 - Si el Excel no trae hoja `Portada` (modelos antiguos), la portada muestra la suma de `ACT` como antes y "Ver objetivos" avisa de que no hay objetivos.
 

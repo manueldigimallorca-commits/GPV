@@ -2,6 +2,14 @@
 
 Todas las versiones relevantes de la app. La versión activa se declara en `sw.js` (`VERSION`) y en `<meta name="app-version">` de `index.html`.
 
+## v5.0.14 — 2026-12-21
+
+- **Ventana "Objetivos" más limpia en móvil**: columnas y tipografía ajustadas para que las cabeceras (`Objetivo`, `Proyección`, `% objetivo`) y las cifras no se partan ni se peguen en pantallas estrechas.
+- **Nueva fila "Variable"** debajo de Prepago, destacada en azul oscuro con la etiqueta en amarillo y el porcentaje en grande:
+  - Media ponderada de los porcentajes de cumplimiento de Portada: Fibra 50 %, Pospago 25 % y Prepago 25 % (TV no pondera).
+  - Si falta algún servicio, el peso se reparte entre los disponibles; sin datos suficientes muestra `—`.
+- Versión `v5.0.14` en `sw.js`, `index.html`, `assets/app.css` y `LEEME.txt`.
+
 ## v5.0.13 — 2026-12-19
 
 - **Bloque "Avisos" en la ficha del dealer**, debajo de sus datos y antes de "Evolución de ventas":
